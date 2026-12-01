@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>일진달력</title>
+<meta name="description" content="1900년부터 2070년까지 보는 일진달력. 매일의 일진, 십성, 음력, 24절기와 일주·월주·연주를 한 화면에서 확인하세요.">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="일진달력"><meta property="og:title" content="일진달력">
+<meta property="og:description" content="1900년부터 2070년까지 보는 일진달력. 매일의 일진, 십성, 음력, 24절기와 일주·월주·연주를 한 화면에서 확인하세요."><meta property="og:url" content="https://example.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+
+.app { max-width: 760px; margin-inline: auto; padding-inline: 16px; padding-block: 12px 8px; }
+
+
+/* 상단 */
+.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding-block: 4px 12px; }
+.nav { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--muted); font-size: 17px; cursor: pointer; }
+.nav.next { justify-self: end; }
+.nav svg { width: 22px; height: 22px; flex: none; }
+.nav[disabled] { opacity: .3; cursor: default; }
+.ttl { display: flex; align-items: center; gap: 8px; }
+.ttl > svg { width: 30px; height: 30px; flex: none; color: var(--accent); }
+#selY { font-size: 14px; color: var(--muted); }
+#selM { font-size: 26px; font-weight: 700; }
+
+/* 달력 */
+.wd { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; padding-block: 6px 8px; font-size: 15px; font-weight: 500; }
+.wd span:first-child { color: var(--sun); }
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); touch-action: pan-y; }
+.cell { aspect-ratio: 1 / 1.4; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+button.day { container-type: inline-size; display: block; padding: 0; background: none; color: inherit; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; }
+button.day:focus-visible { outline-offset: -2px; }
+button.day.sel { background: var(--sel); }
+.in { display: flex; justify-content: space-between; height: 100%; padding: 6cqw 5cqw 5cqw 6cqw; }
+.l, .r { display: flex; flex-direction: column; min-width: 0; }
+.l { justify-content: space-between; align-items: flex-start; }
+.l .top2 { display: flex; flex-direction: column; gap: 4cqw; align-items: flex-start; }
+.dn { font-size: max(14px, 31cqw); font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.c0 .dn { color: var(--sun); }
+.today .dn { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--accent); }
+.lu { display: flex; flex-direction: column; align-items: center; font-size: max(7.5px, 16cqw); line-height: 1.12; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nolunar .lu { visibility: hidden; }
+.r { align-items: flex-end; justify-content: space-between; gap: 2cqw; }
+.tg { font-size: max(8.5px, 17.5cqw); line-height: 1.1; color: var(--muted); white-space: nowrap; }
+.day .chip { width: 36cqw; height: 32cqw; border-radius: 9cqw; font-size: 21cqw; }
+
+.day .tm { width: max(7px, 11cqw); height: max(7px, 11cqw); }
+
+/* 절기 */
+.legend { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 18px; }
+
+
+/* 선택한 날 */
+.panel { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.selrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 18px; font-weight: 500; }
+.selrow svg { width: 24px; height: 24px; color: var(--muted); flex: none; }
+.sub { margin: 8px 0 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+.sub b { color: var(--fg); font-weight: 500; }
+.prow { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: flex-start; margin-top: 16px; }
+.pillars { display: flex; gap: 8px; }
+.pg { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lab { font-size: 14px; color: var(--muted); }
+.chip.big { width: 56px; height: 54px; border-radius: 15px; font-size: 32px; }
+.side { display: flex; flex-direction: column; gap: 10px; flex: 1 1 160px; min-width: 0; max-width: 300px; padding-top: 22px; }
+.notes { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.notes b { color: var(--fg); font-weight: 500; }
+
+.dmh { margin: 26px 0 10px; font-size: 15px; font-weight: 500; }
+.dmh small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.dml { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; max-width: 520px; }
+.dmb { aspect-ratio: 1; min-width: 0; border: 0; border-radius: 11px; font-size: 18px; font-weight: 700; cursor: pointer; padding: 0; }
+.dmb[aria-pressed="true"] { outline: 2px solid var(--fg); outline-offset: 2px; }
+@media (max-width: 520px) { .dml { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 280px; } .dmb { font-size: 20px; } }
+
+.foot { margin: 28px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+
+@media (prefers-reduced-motion: no-preference) { button.day { transition: background-color .12s; } }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="/">일진달력</a><button class="menu-btn" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="siteNav" onclick="var o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);document.getElementById('siteNav').classList.toggle('open',o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="site-nav" id="siteNav" aria-label="주 메뉴"><a href="/" aria-current="page">달력</a><a href="/days.html">다가오는 날</a><a href="/guide/">가이드</a><a href="/about.html">소개</a></nav></div></header>
+<main class="app" id="app">
+  <header class="top">
+    <button class="nav prev" id="prev" type="button" aria-label="이전 달">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
+      <span id="prevLbl">9월</span>
+    </button>
+    <div class="ttl">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="5" width="26" height="23" rx="4" stroke="currentColor" stroke-width="2"/><path d="M3 11h26" stroke="currentColor" stroke-width="2"/><path d="M10 2.5v5M22 2.5v5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><g fill="currentColor"><circle cx="9.5" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/><circle cx="22.5" cy="16" r="1.5"/><circle cx="9.5" cy="22" r="1.5"/><circle cx="16" cy="22" r="1.5"/><circle cx="22.5" cy="22" r="1.5"/></g></svg>
+      <span class="pick"><select id="selY" aria-label="연도"></select></span>
+      <span class="pick"><select id="selM" aria-label="월"></select></span>
+    </div>
+    <button class="nav next" id="next" type="button" aria-label="다음 달">
+      <span id="nextLbl">11월</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+    </button>
+  </header>
+
+  <div class="wd" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="legend">
+    <ul class="terms" id="terms"></ul>
+    <button class="pill sm" id="togLunar" type="button" aria-pressed="true">
+      <svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+      <span>음력<br>표시</span>
+    </button>
+  </div>
+
+  <section class="panel" aria-live="polite">
+    <div class="selrow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12l3 3 5-6"/></svg>
+      <span>선택 날짜</span>
+      <mark id="selDate"></mark>
+    </div>
+    <p class="sub" id="selSub"></p>
+    <div class="prow">
+      <div class="pillars" id="pillars"></div>
+      <div class="side">
+        <button class="pill" id="togHanja" type="button" aria-pressed="false">
+          <svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+          <span>한자 표시</span>
+        </button>
+        <button class="pill" id="goToday" type="button">오늘 보기</button>
+      </div>
+    </div>
+    <ul class="notes" id="notes"></ul>
+
+    <div class="dmh">내 일간<small id="dmName"></small></div>
+    <div class="dml" id="dmList" role="group" aria-label="내 일간 선택"></div>
+  </section>
+
+  
+</main>
+<section class="wrap below" aria-labelledby="about-cal">
+  <h2 id="about-cal">일진달력 사용법</h2>
+  <p>날짜 칸마다 그날의 일진(일주의 천간과 지지), 일간 기준 십성, 음력 날짜가 함께 표시됩니다. 칸을 누르면 아래에서 일주·월주·연주를 크게 볼 수 있고, 24절기가 든 날에는 절기 시각과 월주가 바뀌는 순간도 확인할 수 있습니다.</p>
+  <p>십성은 내 일간을 기준으로 계산합니다. 하단의 &ldquo;내 일간&rdquo;에서 본인의 일간을 고르면 달력 전체의 십성이 바뀝니다. 선택한 일간, 한자 표시, 음력 표시는 이 기기의 브라우저에만 저장됩니다.</p>
+  <p>1900년부터 2070년까지 보여 주며, 절기는 천문 계산(한국 표준시, 분 단위 반올림)으로 구합니다. 연주는 입춘, 월주는 12절을 기준으로 바뀝니다.</p>
+  <h2>용어가 낯설다면</h2>
+  <ul class="cards">
+    <li><a href="/guide/iljin.html"><b>일진이란</b><span>하루마다 이어지는 60갑자 순서</span></a></li>
+    <li><a href="/guide/sipseong.html"><b>십성 읽는 법</b><span>비견부터 정인까지 열 가지 관계</span></a></li>
+    <li><a href="/guide/jeolgi.html"><b>절기와 월주</b><span>왜 월주는 1일이 아니라 절기에 바뀌나</span></a></li>
+    <li><a href="/guide/eumryeok.html"><b>음력과 윤달</b><span>음력 날짜가 계산되는 원리</span></a></li>
+    <li><a href="/guide/ohaeng.html"><b>천간·지지와 오행</b><span>색깔로 보는 열 개 천간과 열두 지지</span></a></li>
+  </ul>
+</section>
+
+<footer class="site-foot"><div class="wrap"><nav aria-label="하단 메뉴"><a href="/">달력</a><a href="/days.html">다가오는 날</a><a href="/guide/">가이드</a><a href="/about.html">소개</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관</a></nav><p>일진, 십성, 음력, 절기 정보는 천문 계산과 전통 역법 규칙에 따른 참고용 자료입니다. 중요한 결정은 이 사이트의 결과만으로 내리지 마세요.</p><p>© 2026 일진달력. All rights reserved. 사이트의 글·디자인·코드를 무단으로 전재하거나 재배포하는 것을 금합니다.</p><p>저작권 문의: <a href="mailto:copyright@example.com">copyright@example.com</a></p></div></footer>
+<script src="/core.js"></script>
+<script>
+(function () {
+  const MIN_Y = 1900, MAX_Y = 2070, KEY = "ilJinCalendar";
+  const WD = ["일", "월", "화", "수", "목", "금", "토"];
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, "0");
+  const daysIn = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const wdOf = (y, m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+
+  const prefs = { dm: 3, hanja: false, lunar: true };
+  try {
+    const p = JSON.parse(localStorage.getItem(KEY) || "{}");
+    if (Number.isInteger(p.dm) && p.dm >= 0 && p.dm < 10) prefs.dm = p.dm;
+    if (typeof p.hanja === "boolean") prefs.hanja = p.hanja;
+    if (typeof p.lunar === "boolean") prefs.lunar = p.lunar;
+  } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {} };
+
+  const now = new Date();
+  let today = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+  if (today.y > MAX_Y) today = { y: MAX_Y, m: 12, d: 31 };
+  if (today.y < MIN_Y) today = { y: MIN_Y, m: 1, d: 1 };
+  const state = { y: today.y, m: today.m, sel: { y: today.y, m: today.m, d: today.d } };
+
+  const stemTxt = s => (prefs.hanja ? STEM_HJ[s] : STEM_KO[s]);
+  const brTxt = b => (prefs.hanja ? BR_HJ[b] : BR_KO[b]);
+  const pName = i => STEM_KO[i % 10] + BR_KO[i % 12] + "(" + STEM_HJ[i % 10] + BR_HJ[i % 12] + ")";
+
+  /* 해당 달의 절기 */
+  function termsOfMonth(y, m) {
+    const out = [];
+    for (let i = 0; i < 24; i++) {
+      const ms = termMs(y, i), t = new Date(ms);
+      if (t.getUTCMonth() === m - 1) out.push({ i, ms, d: t.getUTCDate() });
+    }
+    return out;
+  }
+
+  function cellHTML(y, m, d, tm) {
+    const dn = dayNum(y, m, d), idx = dayPillar(dn), s = idx % 10, b = idx % 12;
+    const lu = lunarOf(dn);
+    const isSel = state.sel.y === y && state.sel.m === m && state.sel.d === d;
+    const isToday = today.y === y && today.m === m && today.d === d;
+    const wd = wdOf(y, m, d);
+    const tgS = tenGod(prefs.dm, s), tgB = tenGod(prefs.dm, BR_MAIN[b]);
+    const luHTML = lu ? '<span class="lu"><span>' + (lu.l ? "윤" : "음") + "</span><span>" + lu.m + "</span><span>" + lu.d + "</span></span>" : '<span class="lu"></span>';
+    const mark = tm ? '<i class="tm ' + (tm.i % 2 ? "gi" : "") + '" aria-hidden="true"></i>' : "";
+    const label = m + "월 " + d + "일 " + STEM_KO[s] + BR_KO[b] + "일" + (tm ? ", " + TERM_KO[tm.i] : "");
+    return '<button type="button" class="day c' + wd + (isSel ? " sel" : "") + (isToday ? " today" : "") + '" data-d="' + d + '" aria-pressed="' + isSel + '" aria-label="' + label + '">' +
+      '<span class="in"><span class="l"><span class="top2"><span class="dn">' + d + "</span>" + mark + "</span>" + luHTML + "</span>" +
+      '<span class="r"><span class="tg">' + tgS + '</span><span class="chip e' + stemEl(s) + '">' + stemTxt(s) + '</span><span class="chip e' + BR_EL[b] + '">' + brTxt(b) + '</span><span class="tg">' + tgB + "</span></span></span></button>";
+  }
+
+  function renderGrid() {
+    const { y, m } = state, first = wdOf(y, m, 1), dim = daysIn(y, m);
+    const byDay = {};
+    termsOfMonth(y, m).forEach(t => { byDay[t.d] = t; });
+    let h = "";
+    for (let i = 0; i < first; i++) h += '<div class="cell"></div>';
+    for (let d = 1; d <= dim; d++) h += cellHTML(y, m, d, byDay[d]);
+    const rest = (7 - ((first + dim) % 7)) % 7;
+    for (let i = 0; i < rest; i++) h += '<div class="cell"></div>';
+    $("grid").innerHTML = h;
+  }
+
+  function renderLegend() {
+    const { y, m } = state;
+    const cur = termsOfMonth(y, m);
+    const list = cur.map(t => ({ y, i: t.i, ms: t.ms, off: false }));
+    let k = (y - SOLAR_Y0) * 24 + cur[cur.length - 1].i;
+    for (let n = 0; n < 2; n++) {
+      k++;
+      const yy = SOLAR_Y0 + Math.floor(k / 24), ii = k % 24;
+      list.push({ y: yy, i: ii, ms: termMs(yy, ii), off: true });
+    }
+    $("terms").innerHTML = list.map(t =>
+      '<li class="' + (t.off ? "off" : "") + '"><i class="tm ' + (t.i % 2 ? "gi " : "") + (t.off ? "off" : "") + '" aria-hidden="true"></i><b>' + TERM_KO[t.i] + "</b><time>" + fmtTerm(t.ms) + "</time></li>"
+    ).join("");
+  }
+
+  function renderPanel() {
+    const { y, m, d } = state.sel;
+    const dn = dayNum(y, m, d), idx = dayPillar(dn), s = idx % 10, b = idx % 12;
+    const noon = Date.UTC(y, m - 1, d, 12);
+    const mp = monthPillarAt(noon), yp = yearPillarAt(noon);
+    $("selDate").textContent = y + "/" + pad(m) + "/" + pad(d) + " " + WD[wdOf(y, m, d)];
+
+    const lu = lunarOf(dn);
+    const dmS = prefs.dm;
+    $("selSub").innerHTML = "<b>" + pName(idx) + "일</b>" + (lu ? " · 음력 " + (lu.l ? "윤" : "") + lu.m + "월 " + lu.d + "일" : "") +
+      "<br>일간 " + STEM_KO[dmS] + "(" + STEM_HJ[dmS] + ") 기준 · 천간 " + tenGod(dmS, s) + " · 지지 " + tenGod(dmS, BR_MAIN[b]);
+
+    const grp = (lab, i) => '<div class="pg"><span class="lab">' + lab + '</span><span class="chip big e' + stemEl(i % 10) + '">' + stemTxt(i % 10) + '</span><span class="chip big e' + BR_EL[i % 12] + '">' + brTxt(i % 12) + "</span></div>";
+    $("pillars").innerHTML = grp("일주", idx) + grp("월주", mp) + grp("연주", yp);
+
+    /* 이 날에 든 절기 */
+    const notes = [];
+    termsOfMonth(y, m).filter(t => t.d === d).forEach(t => {
+      const time = pad(new Date(t.ms).getUTCHours()) + ":" + pad(new Date(t.ms).getUTCMinutes());
+      let txt = "<b>" + TERM_KO[t.i] + " " + time + "</b>";
+      if (t.i % 2 === 0) {
+        txt += " · 월주 " + pName(monthPillarAt(t.ms - 60000)) + " → " + pName(monthPillarAt(t.ms));
+        if (t.i === 2) txt += " · 연주 " + pName(yearPillarAt(t.ms - 60000)) + " → " + pName(yearPillarAt(t.ms));
+      }
+      notes.push("<li>" + txt + "</li>");
+    });
+    $("notes").innerHTML = notes.join("");
+  }
+
+  function renderDm() {
+    $("dmList").innerHTML = STEM_KO.map((_, s) =>
+      '<button type="button" class="dmb e' + stemEl(s) + '" data-dm="' + s + '" aria-pressed="' + (prefs.dm === s) + '" aria-label="' + STEM_KO[s] + " " + STEM_HJ[s] + '">' + stemTxt(s) + "</button>"
+    ).join("");
+    const s = prefs.dm;
+    $("dmName").textContent = STEM_KO[s] + "(" + STEM_HJ[s] + ") " + (s & 1 ? "음" : "양") + EL_KO[stemEl(s)] + " 기준으로 십성 표시";
+  }
+
+  function renderHead() {
+    const { y, m } = state;
+    $("selY").value = y;
+    $("selM").value = m;
+    const pm = m === 1 ? 12 : m - 1, nm = m === 12 ? 1 : m + 1;
+    $("prevLbl").textContent = pm + "월";
+    $("nextLbl").textContent = nm + "월";
+    $("prev").disabled = y === MIN_Y && m === 1;
+    $("next").disabled = y === MAX_Y && m === 12;
+    document.title = "일진달력";
+  }
+
+  function renderToggles() {
+    $("togHanja").setAttribute("aria-pressed", String(prefs.hanja));
+    $("togLunar").setAttribute("aria-pressed", String(prefs.lunar));
+    $("app").classList.toggle("nolunar", !prefs.lunar);
+  }
+
+  function render() {
+    renderHead();
+    renderGrid();
+    renderLegend();
+    renderPanel();
+    renderDm();
+    renderToggles();
+  }
+
+  function goMonth(y, m) {
+    if (y < MIN_Y || y > MAX_Y) return;
+    const dim = daysIn(y, m);
+    const d = today.y === y && today.m === m ? today.d : Math.min(state.sel.d, dim);
+    state.y = y; state.m = m; state.sel = { y, m, d };
+    render();
+  }
+  const step = k => {
+    let y = state.y, m = state.m + k;
+    if (m < 1) { m = 12; y--; } else if (m > 12) { m = 1; y++; }
+    goMonth(y, m);
+  };
+
+  /* 연·월 선택 */
+  (function () {
+    let h = "";
+    for (let y = MIN_Y; y <= MAX_Y; y++) h += '<option value="' + y + '">' + y + "년</option>";
+    $("selY").innerHTML = h;
+    h = "";
+    for (let m = 1; m <= 12; m++) h += '<option value="' + m + '">' + m + "월</option>";
+    $("selM").innerHTML = h;
+  })();
+  $("selY").addEventListener("change", e => goMonth(+e.target.value, state.m));
+  $("selM").addEventListener("change", e => goMonth(state.y, +e.target.value));
+  $("prev").addEventListener("click", () => step(-1));
+  $("next").addEventListener("click", () => step(1));
+  $("goToday").addEventListener("click", () => goMonth(today.y, today.m));
+
+  $("grid").addEventListener("click", e => {
+    const b = e.target.closest("button.day");
+    if (!b) return;
+    state.sel = { y: state.y, m: state.m, d: +b.dataset.d };
+    renderGrid();
+    renderPanel();
+  });
+
+  $("togHanja").addEventListener("click", () => { prefs.hanja = !prefs.hanja; save(); render(); });
+  $("togLunar").addEventListener("click", () => { prefs.lunar = !prefs.lunar; save(); renderToggles(); });
+  $("dmList").addEventListener("click", e => {
+    const b = e.target.closest("button.dmb");
+    if (!b) return;
+    prefs.dm = +b.dataset.dm; save(); render();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("select")) return;
+    if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "ArrowRight") step(1);
+  });
+
+  let tx = 0, ty = 0;
+  $("grid").addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  $("grid").addEventListener("touchend", e => {
+    const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 45) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  render();
+})();
+
+
+</script>
+</body>
+</html>

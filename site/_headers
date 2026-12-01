@@ -1,0 +1,9 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/style.css
+  Cache-Control: public, max-age=3600
+
+/festivals.json
+  Cache-Control: public, max-age=600
