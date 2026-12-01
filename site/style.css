@@ -64,10 +64,10 @@ a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid
   .site-head { position: relative; z-index: 10; }
   .brand, .menu-btn { position: relative; z-index: 2; }
   /* 열면 화면 전체를 흐린 반투명 막으로 덮고 그 위에 메뉴 4개 */
-  .site-nav { display: none; position: fixed; inset: 0; z-index: 1; flex-direction: column; gap: 0; padding: 84px 24px 24px;
+  .site-nav { display: none; position: fixed; inset: 0; z-index: 1; flex-direction: column; justify-content: center; gap: 0; padding: 84px 24px;
     background: color-mix(in srgb, var(--bg) 60%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
   .site-nav.open { display: flex; }
-  .site-nav a { padding: 16px 4px; border-bottom: 1px solid var(--line); font-size: 20px; font-weight: 500; color: var(--fg); }
+  .site-nav a { padding: 16px 4px; text-align: center; border-bottom: 1px solid var(--line); font-size: 20px; font-weight: 500; color: var(--fg); }
 }
 
 .site-foot { margin-top: 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
