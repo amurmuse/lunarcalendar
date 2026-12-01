@@ -59,6 +59,12 @@ button.day.sel { background: var(--sel); }
 .panel { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
 .selrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 18px; font-weight: 500; }
 .selrow svg { width: 24px; height: 24px; color: var(--muted); flex: none; }
+.dpick { position: relative; display: inline-flex; }
+.dbtn { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: 4px; }
+.dbtn mark { display: inline-flex; align-items: center; gap: 6px; }
+.dbtn mark::after { content: ""; border: 4px solid transparent; border-top-color: currentColor; border-bottom: 0; opacity: .55; }
+.dbtn:hover mark { text-decoration: underline; text-underline-offset: 3px; }
+#datePick { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 .sub { margin: 8px 0 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
 .sub b { color: var(--fg); font-weight: 500; }
 .prow { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: flex-start; margin-top: 16px; }
@@ -117,7 +123,7 @@ button.day.sel { background: var(--sel); }
     <div class="selrow">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12l3 3 5-6"/></svg>
       <span>선택 날짜</span>
-      <mark id="selDate"></mark>
+      <span class="dpick"><button class="dbtn" id="selBtn" type="button" aria-label="날짜 선택 달력 열기"><mark id="selDate"></mark></button><input type="date" id="datePick" min="1900-01-01" max="2070-12-31" tabindex="-1" aria-hidden="true"></span>
     </div>
     <p class="sub" id="selSub"></p>
     <div class="prow">
@@ -241,6 +247,7 @@ button.day.sel { background: var(--sel); }
     const noon = Date.UTC(y, m - 1, d, 12);
     const mp = monthPillarAt(noon), yp = yearPillarAt(noon);
     $("selDate").textContent = y + "/" + pad(m) + "/" + pad(d) + " " + WD[wdOf(y, m, d)];
+    $("datePick").value = y + "-" + pad(m) + "-" + pad(d);
 
     const lu = lunarOf(dn);
     const dmS = prefs.dm;
@@ -326,6 +333,18 @@ button.day.sel { background: var(--sel); }
   $("prev").addEventListener("click", () => step(-1));
   $("next").addEventListener("click", () => step(1));
   $("goToday").addEventListener("click", () => goMonth(today.y, today.m));
+
+  /* 선택 날짜를 누르면 브라우저 기본 달력으로 아무 날짜나 고르기 */
+  $("selBtn").addEventListener("click", () => {
+    const inp = $("datePick");
+    try { inp.showPicker(); } catch (e) { inp.focus(); inp.click(); }  // showPicker 미지원 브라우저 대비
+  });
+  $("datePick").addEventListener("change", e => {
+    const [y, m, d] = e.target.value.split("-").map(Number);
+    if (!y || y < MIN_Y || y > MAX_Y) return;
+    state.y = y; state.m = m; state.sel = { y, m, d };
+    render();
+  });
 
   $("grid").addEventListener("click", e => {
     const b = e.target.closest("button.day");
