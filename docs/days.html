@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>다가오는 날 · 절기·공휴일·축제 | 일진달력</title>
+<meta name="description" content="다음 절기까지 남은 날, 설·추석·대체공휴일과 삼복·단오 같은 세시 명절, 기념일, 전국 축제 일정을 한 화면에서 확인하세요.">
+<link rel="canonical" href="https://amurmuse.github.io/lunarcalendar/days.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="일진달력"><meta property="og:title" content="다가오는 날 · 절기·공휴일·축제 | 일진달력">
+<meta property="og:description" content="다음 절기까지 남은 날, 설·추석·대체공휴일과 삼복·단오 같은 세시 명절, 기념일, 전국 축제 일정을 한 화면에서 확인하세요."><meta property="og:url" content="https://amurmuse.github.io/lunarcalendar/days.html">
+<link rel="icon" href="/lunarcalendar/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/lunarcalendar/style.css">
+<style>
+.days { padding-block: 22px 8px; }
+.days [hidden] { display: none; }
+.days h1 { font-size: 26px; line-height: 1.35; margin: 0; }
+.days .lead { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.sec { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.sec > h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 18px; font-weight: 500; line-height: 1.4; }
+.sec > h2 svg { width: 24px; height: 24px; flex: none; color: var(--muted); }
+.dd { font-size: 14px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dd.now { color: var(--sun); }
+.empty { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* 다음 절기 */
+.nx { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; }
+.nx .nm { display: flex; align-items: center; gap: 9px; }
+.nx .nm .tm { width: 18px; height: 18px; }
+.nx .nm b { font-size: 28px; font-weight: 700; line-height: 1.2; }
+.nx .dd { font-size: 22px; }
+.nx time { grid-column: 1 / -1; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nx p { grid-column: 1 / -1; margin: 2px 0 0; font-size: 15px; line-height: 1.6; max-width: 65ch; }
+.chg { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+.chg .pr { display: inline-flex; gap: 4px; }
+.chip.s { width: 32px; height: 30px; border-radius: 9px; font-size: 18px; }
+.days .terms { margin-top: 16px; }
+
+/* 챙기는 날 */
+.flt { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.flt .pill { min-height: 40px; padding: 0 14px; font-size: 15px; }
+.mh { margin: 20px 0 6px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.evs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.evs > li { border-bottom: 1px solid var(--line); }
+.evs summary { display: grid; grid-template-columns: 44px auto 1fr auto; align-items: center; gap: 12px; padding: 10px 2px; cursor: pointer; list-style: none; }
+.evs summary::-webkit-details-marker { display: none; }
+.evs summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.dt { display: flex; flex-direction: column; align-items: center; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.dt b { font-size: 20px; font-weight: 500; }
+.dt small { font-size: 12px; color: var(--muted); }
+.dt.sun b, .dt.sun small, .dt.red b { color: var(--sun); }
+.gz { display: inline-flex; gap: 3px; }
+.gz .chip { width: 26px; height: 24px; border-radius: 7px; font-size: 15px; }
+.en { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; font-size: 16px; font-weight: 500; }
+.tag { font-size: 12px; font-weight: 500; font-style: normal; padding: 1px 7px; border-radius: 999px; background: var(--pill); color: var(--muted); }
+.tag.holiday { background: none; border: 1px solid var(--sun); color: var(--sun); }
+.evs details p { margin: 0 0 12px 56px; font-size: 14px; line-height: 1.65; color: var(--muted); max-width: 60ch; }
+.evs li.hide { display: none; }
+
+/* 축제 */
+.fhead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-bottom: 8px; }
+.fhead .pick select { font-size: 16px; font-weight: 500; }
+.fes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.fes li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 11px 2px; border-bottom: 1px solid var(--line); }
+.fes b { font-size: 16px; font-weight: 500; }
+.fes .meta { grid-column: 1; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fes a { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 14px; text-decoration: none; white-space: nowrap; }
+.fes mark { font-size: 12px; padding: 1px 6px; margin-left: 6px; }
+.src { margin: 12px 0 0; font-size: 12px; color: var(--muted); line-height: 1.7; }
+.more { margin-top: 12px; }
+@media (max-width: 420px) { .evs summary { grid-template-columns: 40px 1fr auto; } .evs summary .gz { display: none; } .evs details p { margin-left: 52px; } }
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="/lunarcalendar/">일진달력</a><button class="menu-btn" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="siteNav" onclick="var o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);document.getElementById('siteNav').classList.toggle('open',o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="site-nav" id="siteNav" aria-label="주 메뉴"><a href="/lunarcalendar/">달력</a><a href="/lunarcalendar/days.html" aria-current="page">다가오는 날</a><a href="/lunarcalendar/guide/">가이드</a><a href="/lunarcalendar/about.html">소개</a></nav></div></header>
+<main class="wrap days">
+  <h1>다가오는 날</h1>
+  <p class="lead" id="todayLine"></p>
+
+  <section class="sec" aria-labelledby="h-term">
+    <h2 id="h-term"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>다음 절기</h2>
+    <div class="nx" id="nextTerm"></div>
+    <ul class="terms" id="laterTerms"></ul>
+  </section>
+
+  <section class="sec" aria-labelledby="h-days">
+    <h2 id="h-days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4"/><path d="M8.5 14.5l2.5 2.5 4.5-5"/></svg>챙기는 날 <small class="lead" style="margin:0">앞으로 1년</small></h2>
+    <div class="flt" id="kinds" role="group" aria-label="종류 선택"></div>
+    <div id="dayList"></div>
+    <p class="src">임시공휴일과 선거일은 정부 발표 후 따로 확인해 주세요. 공휴일·대체공휴일은 현행 「관공서의 공휴일에 관한 규정」에 따라 계산했습니다.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-fes">
+    <h2 id="h-fes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4.5c4-2 6 2 10 0s4-.5 4-.5v8s-1-1.5-4 0-6-2-10 0"/></svg>전국 축제</h2>
+    <div class="fhead">
+      <span class="pick"><select id="fMonth" aria-label="월"></select></span>
+      <span class="pick"><select id="fArea" aria-label="지역"></select></span>
+    </div>
+    <ul class="fes" id="fesList"></ul>
+    <button class="pill more" id="fMore" type="button" hidden>더 보기</button>
+    <p class="src" id="fSrc">축제 정보 출처: 한국관광공사(TourAPI). 일정은 주최 측 사정으로 바뀔 수 있으니 방문 전 공식 안내를 확인하세요.</p>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap"><nav aria-label="하단 메뉴"><a href="/lunarcalendar/">달력</a><a href="/lunarcalendar/days.html">다가오는 날</a><a href="/lunarcalendar/guide/">가이드</a><a href="/lunarcalendar/about.html">소개</a><a href="/lunarcalendar/privacy.html">개인정보처리방침</a><a href="/lunarcalendar/terms.html">이용약관</a></nav><p>일진, 십성, 음력, 절기 정보는 천문 계산과 전통 역법 규칙에 따른 참고용 자료입니다. 중요한 결정은 이 사이트의 결과만으로 내리지 마세요.</p><p>축제 정보 출처: 한국관광공사</p><p>Copyright © 2026 일진달력. All rights reserved.</p><p>저작권 담당자: monet</p></div></footer>
+<script src="/lunarcalendar/core.js"></script>
+<script src="/lunarcalendar/days-core.js"></script>
+<script src="/lunarcalendar/days.js"></script>
+</body>
+</html>

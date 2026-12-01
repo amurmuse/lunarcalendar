@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amurmuse.github.io/lunarcalendar/sitemap.xml

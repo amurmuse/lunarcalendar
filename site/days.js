@@ -150,7 +150,7 @@
       : '<li><p class="empty">조건에 맞는 축제가 없습니다.</p></li>';
     $("fMore").hidden = rows.length <= shown;
   }
-  fetch("/festivals.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+  fetch("festivals.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
     fes = (d.items || []).filter(f => f.end >= todayStr).sort((p, q) => p.start.localeCompare(q.start));
     if (!fes.length) throw "empty";
     const months = [...new Set(fes.flatMap(f => { const out = []; for (let y = +f.start.slice(0, 4), mo = +f.start.slice(4, 6); y * 100 + mo <= +f.end.slice(0, 6) && out.length < 13; mo === 12 ? (y++, mo = 1) : mo++) out.push(y + pad(mo)); return out; }))].filter(v => v >= todayStr.slice(0, 6)).sort().slice(0, 12);
