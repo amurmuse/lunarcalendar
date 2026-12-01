@@ -47,6 +47,7 @@ button.day.sel { background: var(--sel); }
 .today .dn { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--accent); }
 .lu { display: flex; flex-direction: column; align-items: center; font-size: max(7.5px, 16cqw); line-height: 1.12; color: var(--muted); font-variant-numeric: tabular-nums; }
 .nolunar .lu { visibility: hidden; }
+.nosip .tg { visibility: hidden; }
 .r { align-items: flex-end; justify-content: space-between; gap: 2cqw; }
 .tg { font-size: max(8.5px, 17.5cqw); line-height: 1.1; color: var(--muted); white-space: nowrap; }
 .day .chip { width: 36cqw; height: 32cqw; border-radius: 9cqw; font-size: 21cqw; }
@@ -54,6 +55,7 @@ button.day.sel { background: var(--sel); }
 .day .tm { width: max(7px, 11cqw); height: max(7px, 11cqw); }
 
 /* 절기 */
+.togs { display: flex; flex-direction: column; gap: 8px; }
 .legend { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 18px; }
 
 
@@ -78,9 +80,9 @@ button.day.sel { background: var(--sel); }
 .notes { list-style: none; margin: 16px 0 0; text-align: center; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .notes b { color: var(--fg); font-weight: 500; }
 
-.dmh { margin: 26px 0 10px; text-align: center; font-size: 15px; font-weight: 500; }
-.dmh small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
-.dml { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; max-width: 520px; margin-inline: auto; }
+.dmh { margin: 8px 0 12px; text-align: center; font-size: 15px; font-weight: 500; }
+.dmh small { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.dml { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; max-width: 520px; margin: 0 auto 20px; }
 .dmb { aspect-ratio: 1; min-width: 0; border: 0; border-radius: 11px; font-size: 18px; font-weight: 700; cursor: pointer; padding: 0; }
 .dmb[aria-pressed="true"] { outline: 2px solid var(--fg); outline-offset: 2px; }
 @media (max-width: 520px) { .dml { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 280px; } .dmb { font-size: 20px; } }
@@ -97,6 +99,9 @@ button.day.sel { background: var(--sel); }
 <body>
 <header class="site-head"><div class="wrap"><a class="brand" href="/lunarcalendar/">일진록(日辰錄)<small>lunar calendar</small></a><button class="menu-btn" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="siteNav" onclick="var o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);document.getElementById('siteNav').classList.toggle('open',o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="site-nav" id="siteNav" aria-label="주 메뉴" onclick="if(event.target===this)document.querySelector('.menu-btn').click()"><a href="/lunarcalendar/" aria-current="page">달력</a><a href="/lunarcalendar/days.html">다가오는 날</a><a href="/lunarcalendar/guide/">가이드</a><a href="/lunarcalendar/about.html">소개</a></nav></div></header>
 <main class="app" id="app">
+  <div class="dmh">내 일간을 선택하세요.<small id="dmName"></small></div>
+  <div class="dml" id="dmList" role="group" aria-label="내 일간 선택"></div>
+
   <header class="top">
     <button class="nav" id="prev" type="button" aria-label="이전 달">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
@@ -118,10 +123,16 @@ button.day.sel { background: var(--sel); }
 
   <div class="legend">
     <ul class="terms" id="terms"></ul>
+    <div class="togs">
+    <button class="pill sm" id="togSip" type="button" aria-pressed="true">
+      <svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
+      <span>십성<br>표시</span>
+    </button>
     <button class="pill sm" id="togLunar" type="button" aria-pressed="true">
       <svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
       <span>음력<br>표시</span>
     </button>
+    </div>
   </div>
 
   <section class="panel" aria-live="polite">
@@ -143,8 +154,6 @@ button.day.sel { background: var(--sel); }
     </div>
     <ul class="notes" id="notes"></ul>
 
-    <div class="dmh">내 일간<small id="dmName"></small></div>
-    <div class="dml" id="dmList" role="group" aria-label="내 일간 선택"></div>
   </section>
 
   
@@ -155,7 +164,7 @@ button.day.sel { background: var(--sel); }
   <hr class="sep sep-bottom">
   <h2 id="about-cal">일진록 사용법</h2>
   <p>날짜 칸마다 그날의 일진(일주의 천간과 지지), 일간 기준 십성, 음력 날짜가 함께 표시됩니다. 칸을 누르면 아래에서 사주(시주·일주·월주·연주)를 크게 볼 수 있고, 24절기가 든 날에는 절기 시각과 월주가 바뀌는 순간도 확인할 수 있습니다.</p>
-  <p>십성은 내 일간을 기준으로 계산합니다. 하단의 &ldquo;내 일간&rdquo;에서 본인의 일간을 고르면 달력 전체의 십성이 바뀝니다. 선택한 일간, 한자 표시, 음력 표시는 이 기기의 브라우저에만 저장됩니다.</p>
+  <p>십성은 내 일간을 기준으로 계산합니다. 맨 위의 &ldquo;내 일간&rdquo;에서 본인의 일간을 고르면 달력 전체의 십성이 바뀝니다. 선택한 일간, 한자·십성·음력 표시는 이 기기의 브라우저에만 저장됩니다.</p>
   <p>1900년부터 2070년까지 보여 주며, 절기는 천문 계산(한국 표준시, 분 단위 반올림)으로 구합니다. 연주는 입춘, 월주는 12절을 기준으로 바뀝니다. 시주는 지금 한국 시각에서 30분을 뺀 시각으로(23:30부터 자시, 01:30부터 축시) 일간에 따라 정하고, 월주·연주도 선택한 날짜의 현재 시각을 기준으로 계산합니다.</p>
   <h2>용어가 낯설다면</h2>
   <ul class="cards">
@@ -178,12 +187,13 @@ button.day.sel { background: var(--sel); }
   const daysIn = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
   const wdOf = (y, m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
 
-  const prefs = { dm: 3, hanja: false, lunar: true };
+  const prefs = { dm: 3, hanja: false, lunar: true, sip: true };
   try {
     const p = JSON.parse(localStorage.getItem(KEY) || "{}");
     if (Number.isInteger(p.dm) && p.dm >= 0 && p.dm < 10) prefs.dm = p.dm;
     if (typeof p.hanja === "boolean") prefs.hanja = p.hanja;
     if (typeof p.lunar === "boolean") prefs.lunar = p.lunar;
+    if (typeof p.sip === "boolean") prefs.sip = p.sip;
   } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {} };
 
@@ -305,6 +315,8 @@ button.day.sel { background: var(--sel); }
     $("togHanja").setAttribute("aria-pressed", String(prefs.hanja));
     $("togLunar").setAttribute("aria-pressed", String(prefs.lunar));
     $("app").classList.toggle("nolunar", !prefs.lunar);
+    $("togSip").setAttribute("aria-pressed", String(prefs.sip));
+    $("app").classList.toggle("nosip", !prefs.sip);
   }
 
   /* 서버 시각: 응답의 Date 헤더로 기기 시계 오차를 보정, 실패하면 기기 시계 */
@@ -374,6 +386,7 @@ button.day.sel { background: var(--sel); }
   });
 
   $("togHanja").addEventListener("click", () => { prefs.hanja = !prefs.hanja; save(); render(); });
+  $("togSip").addEventListener("click", () => { prefs.sip = !prefs.sip; save(); renderToggles(); });
   $("togLunar").addEventListener("click", () => { prefs.lunar = !prefs.lunar; save(); renderToggles(); });
   $("dmList").addEventListener("click", e => {
     const b = e.target.closest("button.dmb");
