@@ -90,6 +90,7 @@ button.day.sel { background: var(--sel); }
 .sep { margin: 0; border: 0; border-top: 1px solid var(--line); }
 .sep-top { margin-top: 48px; }
 .sep-bottom { margin-bottom: 48px; }
+.sep-dm { margin: 24px 0 32px; }
 .more { margin: 24px 0; }
 .foot { margin: 28px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
 
@@ -102,6 +103,7 @@ button.day.sel { background: var(--sel); }
 <main class="app" id="app">
   <div class="dmh">내 일간을 선택하세요.<small id="dmName"></small></div>
   <div class="dml" id="dmList" role="group" aria-label="내 일간 선택"></div>
+  <hr class="sep sep-dm">
 
   <header class="top">
     <button class="nav" id="prev" type="button" aria-label="이전 달">
