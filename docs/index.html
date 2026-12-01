@@ -14,11 +14,11 @@
 <link rel="stylesheet" href="/lunarcalendar/style.css?v=601b81a2">
 <style>
 
-.app { max-width: 760px; margin-inline: auto; padding-inline: 16px; padding-block: 28px 16px; }
+.app { max-width: 760px; margin-inline: auto; padding-inline: 16px; padding-block: 24px 16px; }
 
 
 /* 상단 */
-.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding-block: 4px 22px; }
+.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding-block: 0 16px; }
 .nav { display: flex; align-items: center; gap: 6px; white-space: nowrap; min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--muted); font-size: 17px; cursor: pointer; }
 #next { justify-self: end; }
 .nav svg { width: 22px; height: 22px; flex: none; }
@@ -56,11 +56,11 @@ button.day.sel { background: var(--sel); }
 
 /* 절기 */
 .togs { display: flex; flex-direction: column; gap: 10px; }
-.legend { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin-top: 28px; }
+.legend { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin-top: 24px; }
 
 
 /* 선택한 날 */
-.panel { margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--line); }
+.panel { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
 .selrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; font-size: 18px; font-weight: 500; }
 .selrow svg { width: 24px; height: 24px; color: var(--muted); flex: none; }
 .dpick { position: relative; display: inline-flex; }
@@ -69,35 +69,35 @@ button.day.sel { background: var(--sel); }
 .dbtn mark::after { content: ""; border: 4px solid transparent; border-top-color: currentColor; border-bottom: 0; opacity: .55; }
 .dbtn:hover mark { text-decoration: underline; text-underline-offset: 3px; }
 #datePick { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; pointer-events: none; }
-.sub { margin: 14px 0 0; text-align: center; font-size: 14px; color: var(--muted); line-height: 1.8; }
+.sub { margin: 12px 0 0; text-align: center; font-size: 14px; color: var(--muted); line-height: 1.8; }
 .sub b { color: var(--fg); font-weight: 500; }
-.prow { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 30px; align-items: flex-start; margin-top: 30px; }
+.prow { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 28px; align-items: flex-start; margin-top: 24px; }
 .pillars { display: flex; gap: 8px; }
 .pg { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .lab { font-size: 14px; color: var(--muted); }
 .chip.big { width: 56px; height: 54px; border-radius: 15px; font-size: 32px; }
 .side { display: flex; flex-direction: column; gap: 10px; flex: 1 1 160px; min-width: 0; max-width: 300px; padding-top: 22px; }
-.notes { list-style: none; margin: 30px 0 0; text-align: center; padding: 0; display: grid; gap: 12px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.notes { list-style: none; margin: 24px 0 0; text-align: center; padding: 0; display: grid; gap: 10px; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .notes b { color: var(--fg); font-weight: 500; }
+.notes:empty { display: none; }
 
-.dmh { margin: 16px 0 20px; text-align: center; font-size: 17px; font-weight: 500; }
-.dmh small { display: block; margin-top: 8px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.dmh { margin: 0 0 16px; text-align: center; font-size: 16px; font-weight: 500; }
+.dmh small { display: block; margin-top: 6px; font-size: 13px; font-weight: 400; color: var(--muted); }
 .dml { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px; max-width: 520px; margin: 0 auto 20px; }
 .dmb { aspect-ratio: 1; min-width: 0; border: 0; border-radius: 11px; font-size: 18px; font-weight: 700; cursor: pointer; padding: 0; }
 .dmb[aria-pressed="true"] { outline: 2px solid var(--fg); outline-offset: 2px; }
 @media (max-width: 520px) { .dml { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 280px; } .dmb { font-size: 20px; } }
 
 .sep { margin: 0; border: 0; border-top: 1px solid var(--line); }
-.sep-top { margin-top: 72px; }
-.sep-bottom { margin-bottom: 64px; }
-.sep-dm { margin: 36px 0 44px; }
+.sep-top { margin-top: 16px; }   /* main 아래 16px + .below 위 8px 와 합쳐 40px */
+.sep-bottom { margin-bottom: 40px; }
+.sep-dm { margin: 32px 0; }
 /* 이 페이지만 여백을 넉넉하게 (공통 style.css 값 덮어쓰기) */
-.below h2 { margin: 56px 0 16px; font-size: 22px; }
-.below p { margin: 0 0 20px; line-height: 1.9; }
-.below .cards { gap: 18px; margin: 24px 0 40px; }
-.below .cards a { padding: 18px 20px; border-radius: 16px; }
-.below .more { margin: 36px 0; }
-.site-foot { margin-top: 80px; }
+.below h2 { margin: 40px 0 14px; }
+.below p { margin: 0 0 16px; line-height: 1.85; }
+.below .cards { gap: 16px; margin: 20px 0 0; }
+.below .more { margin: 24px 0; }
+.site-foot { margin-top: 64px; }
 .foot { margin: 28px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
 
 @media (prefers-reduced-motion: no-preference) { button.day { transition: background-color .12s; } }
@@ -172,7 +172,7 @@ button.day.sel { background: var(--sel); }
   <hr class="sep sep-bottom">
   <h2 id="about-cal">일진록 사용법</h2>
   <p>날짜 칸마다 그날의 일진(일주의 천간과 지지), 일간 기준 십성, 음력 날짜가 함께 표시됩니다. 칸을 누르면 아래에서 사주(시주·일주·월주·연주)를 크게 볼 수 있고, 24절기가 든 날에는 절기 시각과 월주가 바뀌는 순간도 확인할 수 있습니다.</p>
-  <p>십성은 내 일간을 기준으로 계산합니다. 맨 위의 &ldquo;내 일간&rdquo;에서 본인의 일간을 고르면 달력 전체의 십성이 바뀝니다. 선택한 일간, 한자·십성·음력 표시는 이 기기의 브라우저에만 저장됩니다.</p>
+  <p>십성은 내 일간을 기준으로 계산합니다. 맨 위의 &ldquo;내 일간&rdquo;에서 본인의 일간을 고르면 달력 전체의 십성이 바뀝니다. 한자·십성·음력 표시는 이 기기의 브라우저에만 저장되고, 내 일간은 페이지를 열 때마다 정(丁)으로 시작합니다.</p>
   <p>1900년부터 2070년까지 보여 주며, 절기는 천문 계산(한국 표준시, 분 단위 반올림)으로 구합니다. 연주는 입춘, 월주는 12절을 기준으로 바뀝니다. 시주는 지금 한국 시각에서 30분을 뺀 시각으로(23:30부터 자시, 01:30부터 축시) 일간에 따라 정하고, 월주·연주도 선택한 날짜의 현재 시각을 기준으로 계산합니다.</p>
   <h2>용어가 낯설다면</h2>
   <ul class="cards">
@@ -198,7 +198,6 @@ button.day.sel { background: var(--sel); }
   const prefs = { dm: 3, hanja: false, lunar: true, sip: true };
   try {
     const p = JSON.parse(localStorage.getItem(KEY) || "{}");
-    if (Number.isInteger(p.dm) && p.dm >= 0 && p.dm < 10) prefs.dm = p.dm;
     if (typeof p.hanja === "boolean") prefs.hanja = p.hanja;
     if (typeof p.lunar === "boolean") prefs.lunar = p.lunar;
     if (typeof p.sip === "boolean") prefs.sip = p.sip;
