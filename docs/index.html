@@ -86,6 +86,7 @@ button.day.sel { background: var(--sel); }
 .cta { display: flex; align-items: center; justify-content: center; width: fit-content; min-width: 220px; min-height: 52px; margin: 30px auto 0; padding: 0 32px; border: 0; border-radius: 999px; background: var(--menu-on); color: #111; font-size: 17px; font-weight: 700; text-decoration: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cta { color: var(--fg); } }
 :root[data-theme="dark"] .cta { color: var(--fg); }
+.sep { margin: 30px 0 0; border: 0; border-top: 1px solid var(--line); }
 .foot { margin: 28px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
 
 @media (prefers-reduced-motion: no-preference) { button.day { transition: background-color .12s; } }
@@ -147,7 +148,8 @@ button.day.sel { background: var(--sel); }
   
 </main>
 <section class="wrap below" aria-labelledby="about-cal">
-  <a class="cta" href="/lunarcalendar/days.html">다가오는 날</a>
+  <a class="cta" href="/lunarcalendar/days.html">다가오는 소식 더보기</a>
+  <hr class="sep">
   <h2 id="about-cal">일진록 사용법</h2>
   <p>날짜 칸마다 그날의 일진(일주의 천간과 지지), 일간 기준 십성, 음력 날짜가 함께 표시됩니다. 칸을 누르면 아래에서 일주·월주·연주를 크게 볼 수 있고, 24절기가 든 날에는 절기 시각과 월주가 바뀌는 순간도 확인할 수 있습니다.</p>
   <p>십성은 내 일간을 기준으로 계산합니다. 하단의 &ldquo;내 일간&rdquo;에서 본인의 일간을 고르면 달력 전체의 십성이 바뀝니다. 선택한 일간, 한자 표시, 음력 표시는 이 기기의 브라우저에만 저장됩니다.</p>
@@ -163,7 +165,7 @@ button.day.sel { background: var(--sel); }
 </section>
 
 <footer class="site-foot"><div class="wrap"><nav aria-label="하단 메뉴"><a href="/lunarcalendar/">달력</a><a href="/lunarcalendar/days.html">다가오는 날</a><a href="/lunarcalendar/guide/">가이드</a><a href="/lunarcalendar/about.html">소개</a><a href="/lunarcalendar/privacy.html">개인정보처리방침</a><a href="/lunarcalendar/terms.html">이용약관</a></nav><p>일진, 십성, 음력, 절기 정보는 천문 계산과 전통 역법 규칙에 따른 참고용 자료입니다. 중요한 결정은 이 사이트의 결과만으로 내리지 마세요.</p><p>Copyright © 2026 monet. All rights reserved.</p></div></footer>
-<script src="/lunarcalendar/core.js?v=ea3ee313"></script>
+<script src="/lunarcalendar/core.js?v=ea7f9f3c"></script>
 <script>
 (function () {
   const MIN_Y = 1900, MAX_Y = 2070, KEY = "ilJinCalendar";
@@ -249,7 +251,7 @@ button.day.sel { background: var(--sel); }
     const dn = dayNum(y, m, d), idx = dayPillar(dn), s = idx % 10, b = idx % 12;
     const k = new Date(nowKst()), hh = k.getUTCHours(), mm = k.getUTCMinutes();
     const at = Date.UTC(y, m - 1, d, hh, mm);   // 선택한 날짜 + 현재 시각(한국 시간)
-    const mp = monthPillarAt(at), yp = yearPillarAt(at), hp = hourPillar(idx, hh);
+    const mp = monthPillarAt(at), yp = yearPillarAt(at), hp = hourPillar(idx, hh, mm);
     $("selDate").textContent = y + "/" + pad(m) + "/" + pad(d) + " " + WD[wdOf(y, m, d)];
     $("datePick").value = y + "-" + pad(m) + "-" + pad(d);
 
@@ -260,7 +262,7 @@ button.day.sel { background: var(--sel); }
 
     const grp = (lab, i) => '<div class="pg"><span class="lab">' + lab + '</span><span class="chip big e' + stemEl(i % 10) + '">' + stemTxt(i % 10) + '</span><span class="chip big e' + BR_EL[i % 12] + '">' + brTxt(i % 12) + "</span></div>";
     $("pillars").innerHTML = grp("시주", hp) + grp("일주", idx) + grp("월주", mp) + grp("연주", yp);
-    $("selSub").innerHTML += "<br>시주·월주·연주는 현재 " + pad(hh) + ":" + pad(mm) + " (한국 시간) 기준";
+    $("selSub").innerHTML += "<br>현재 " + pad(hh) + ":" + pad(mm) + " (한국 시간) 기준 · 시주는 30분 보정";
 
     /* 이 날에 든 절기 */
     const notes = [];

@@ -72,10 +72,10 @@ function lunarOf(dn) {
   return { m: LM[lo].m, d: dn - LM[lo].s + 1, l: LM[lo].l };
 }
 
-// 시주: 시지 = 2시간 단위(23시부터 자시), 시간은 오서둔(갑·기일 갑자시 시작)
-// shortcut: 야자시/조자시 구분 없이 일진은 달력 날짜 기준, 구분이 필요해지면 23시대 일주 처리 추가
-function hourPillar(dayIdx, h) {
-  const hb = Math.floor((h + 1) / 2) % 12;
+// 시주: 한국 시각에서 30분을 뺀 값으로 2시간씩 나눔(23:30~01:29 자시, 01:30~ 축시 …), 시간은 오서둔(갑·기일 갑자시 시작)
+// shortcut: 야자시/조자시 구분 없이 일진은 달력 날짜 기준, 구분이 필요해지면 23:30 이후 일주 처리 추가
+function hourPillar(dayIdx, h, min = 0) {
+  const hb = Math.floor((h * 60 + min - 30 + 60) / 120) % 12;
   return pillarIdx(((dayIdx % 10) % 5 * 2 + hb) % 10, hb);
 }
 

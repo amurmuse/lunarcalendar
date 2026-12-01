@@ -65,6 +65,7 @@ has(2025, "초복", "2025-07-20"); has(2025, "중복", "2025-07-30"); has(2025, 
 has(2026, "초복", "2026-07-15"); has(2026, "중복", "2026-07-25"); has(2026, "말복", "2026-08-14");
 has(2026, "한식", "2026-04-06"); has(2023, "한식", "2023-04-06"); has(2025, "한식", "2025-04-05");
 // 시주 (오서둔)
-eq(pn(C.hourPillar(0, 0)), "갑자"); eq(pn(C.hourPillar(0, 2)), "을축"); eq(pn(C.hourPillar(3, 23)), "경자");
+eq(pn(C.hourPillar(0, 0)), "갑자"); eq(pn(C.hourPillar(0, 2)), "을축"); eq(pn(C.hourPillar(3, 23)), "신해"); eq(pn(C.hourPillar(3, 23, 29)), "신해"); eq(pn(C.hourPillar(3, 23, 30)), "경자");
+eq(pn(C.hourPillar(0, 1, 29)), "갑자"); eq(pn(C.hourPillar(0, 1, 30)), "을축");
 eq(pn(C.hourPillar(4, 12)), "무오"); eq(pn(C.hourPillar(5, 10)), "기사"); eq(pn(C.hourPillar(9, 22)), "계해");
 console.log("통과", n, "건");
