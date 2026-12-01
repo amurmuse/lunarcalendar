@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 
 const src = f => readFileSync(new URL("./site/" + f, import.meta.url), "utf8");
 const C = new Function(src("core.js") + src("days-core.js") +
-  "return {dayNum,dayPillar,tenGod,BR_MAIN,STEM_KO,BR_KO,lunarOf,monthPillarAt,yearPillarAt,termMs,fmtTerm,koreanDays};")();
+  "return {hourPillar,dayNum,dayPillar,tenGod,BR_MAIN,STEM_KO,BR_KO,lunarOf,monthPillarAt,yearPillarAt,termMs,fmtTerm,koreanDays};")();
 const pn = i => C.STEM_KO[i % 10] + C.BR_KO[i % 12];
 let n = 0;
 const eq = (a, b, msg) => { assert.equal(a, b, msg); n++; };
@@ -64,4 +64,7 @@ has(2025, "추석", "2025-10-06"); has(2025, "추석 대체공휴일", "2025-10-
 has(2025, "초복", "2025-07-20"); has(2025, "중복", "2025-07-30"); has(2025, "말복", "2025-08-09");
 has(2026, "초복", "2026-07-15"); has(2026, "중복", "2026-07-25"); has(2026, "말복", "2026-08-14");
 has(2026, "한식", "2026-04-06"); has(2023, "한식", "2023-04-06"); has(2025, "한식", "2025-04-05");
+// 시주 (오서둔)
+eq(pn(C.hourPillar(0, 0)), "갑자"); eq(pn(C.hourPillar(0, 2)), "을축"); eq(pn(C.hourPillar(3, 23)), "경자");
+eq(pn(C.hourPillar(4, 12)), "무오"); eq(pn(C.hourPillar(5, 10)), "기사"); eq(pn(C.hourPillar(9, 22)), "계해");
 console.log("통과", n, "건");

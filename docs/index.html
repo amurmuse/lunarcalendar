@@ -57,7 +57,7 @@ button.day.sel { background: var(--sel); }
 
 /* 선택한 날 */
 .panel { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
-.selrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 18px; font-weight: 500; }
+.selrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; font-size: 18px; font-weight: 500; }
 .selrow svg { width: 24px; height: 24px; color: var(--muted); flex: none; }
 .dpick { position: relative; display: inline-flex; }
 .dbtn { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: 4px; }
@@ -65,24 +65,27 @@ button.day.sel { background: var(--sel); }
 .dbtn mark::after { content: ""; border: 4px solid transparent; border-top-color: currentColor; border-bottom: 0; opacity: .55; }
 .dbtn:hover mark { text-decoration: underline; text-underline-offset: 3px; }
 #datePick { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; pointer-events: none; }
-.sub { margin: 8px 0 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+.sub { margin: 8px 0 0; text-align: center; font-size: 14px; color: var(--muted); line-height: 1.6; }
 .sub b { color: var(--fg); font-weight: 500; }
-.prow { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: flex-start; margin-top: 16px; }
+.prow { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 22px; align-items: flex-start; margin-top: 16px; }
 .pillars { display: flex; gap: 8px; }
 .pg { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .lab { font-size: 14px; color: var(--muted); }
 .chip.big { width: 56px; height: 54px; border-radius: 15px; font-size: 32px; }
 .side { display: flex; flex-direction: column; gap: 10px; flex: 1 1 160px; min-width: 0; max-width: 300px; padding-top: 22px; }
-.notes { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.notes { list-style: none; margin: 16px 0 0; text-align: center; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .notes b { color: var(--fg); font-weight: 500; }
 
-.dmh { margin: 26px 0 10px; font-size: 15px; font-weight: 500; }
+.dmh { margin: 26px 0 10px; text-align: center; font-size: 15px; font-weight: 500; }
 .dmh small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
-.dml { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; max-width: 520px; }
+.dml { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; max-width: 520px; margin-inline: auto; }
 .dmb { aspect-ratio: 1; min-width: 0; border: 0; border-radius: 11px; font-size: 18px; font-weight: 700; cursor: pointer; padding: 0; }
 .dmb[aria-pressed="true"] { outline: 2px solid var(--fg); outline-offset: 2px; }
 @media (max-width: 520px) { .dml { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 280px; } .dmb { font-size: 20px; } }
 
+.cta { display: flex; align-items: center; justify-content: center; width: fit-content; min-width: 220px; min-height: 52px; margin: 30px auto 0; padding: 0 32px; border: 0; border-radius: 999px; background: var(--menu-on); color: #111; font-size: 17px; font-weight: 700; text-decoration: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cta { color: var(--fg); } }
+:root[data-theme="dark"] .cta { color: var(--fg); }
 .foot { margin: 28px 0 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
 
 @media (prefers-reduced-motion: no-preference) { button.day { transition: background-color .12s; } }
@@ -144,6 +147,7 @@ button.day.sel { background: var(--sel); }
   
 </main>
 <section class="wrap below" aria-labelledby="about-cal">
+  <a class="cta" href="/lunarcalendar/days.html">다가오는 날</a>
   <h2 id="about-cal">일진록 사용법</h2>
   <p>날짜 칸마다 그날의 일진(일주의 천간과 지지), 일간 기준 십성, 음력 날짜가 함께 표시됩니다. 칸을 누르면 아래에서 일주·월주·연주를 크게 볼 수 있고, 24절기가 든 날에는 절기 시각과 월주가 바뀌는 순간도 확인할 수 있습니다.</p>
   <p>십성은 내 일간을 기준으로 계산합니다. 하단의 &ldquo;내 일간&rdquo;에서 본인의 일간을 고르면 달력 전체의 십성이 바뀝니다. 선택한 일간, 한자 표시, 음력 표시는 이 기기의 브라우저에만 저장됩니다.</p>
@@ -159,7 +163,7 @@ button.day.sel { background: var(--sel); }
 </section>
 
 <footer class="site-foot"><div class="wrap"><nav aria-label="하단 메뉴"><a href="/lunarcalendar/">달력</a><a href="/lunarcalendar/days.html">다가오는 날</a><a href="/lunarcalendar/guide/">가이드</a><a href="/lunarcalendar/about.html">소개</a><a href="/lunarcalendar/privacy.html">개인정보처리방침</a><a href="/lunarcalendar/terms.html">이용약관</a></nav><p>일진, 십성, 음력, 절기 정보는 천문 계산과 전통 역법 규칙에 따른 참고용 자료입니다. 중요한 결정은 이 사이트의 결과만으로 내리지 마세요.</p><p>Copyright © 2026 monet. All rights reserved.</p></div></footer>
-<script src="/lunarcalendar/core.js?v=dd521f68"></script>
+<script src="/lunarcalendar/core.js?v=ea3ee313"></script>
 <script>
 (function () {
   const MIN_Y = 1900, MAX_Y = 2070, KEY = "ilJinCalendar";
@@ -243,8 +247,9 @@ button.day.sel { background: var(--sel); }
   function renderPanel() {
     const { y, m, d } = state.sel;
     const dn = dayNum(y, m, d), idx = dayPillar(dn), s = idx % 10, b = idx % 12;
-    const noon = Date.UTC(y, m - 1, d, 12);
-    const mp = monthPillarAt(noon), yp = yearPillarAt(noon);
+    const k = new Date(nowKst()), hh = k.getUTCHours(), mm = k.getUTCMinutes();
+    const at = Date.UTC(y, m - 1, d, hh, mm);   // 선택한 날짜 + 현재 시각(한국 시간)
+    const mp = monthPillarAt(at), yp = yearPillarAt(at), hp = hourPillar(idx, hh);
     $("selDate").textContent = y + "/" + pad(m) + "/" + pad(d) + " " + WD[wdOf(y, m, d)];
     $("datePick").value = y + "-" + pad(m) + "-" + pad(d);
 
@@ -254,7 +259,8 @@ button.day.sel { background: var(--sel); }
       "<br>일간 " + STEM_KO[dmS] + "(" + STEM_HJ[dmS] + ") 기준 · 천간 " + tenGod(dmS, s) + " · 지지 " + tenGod(dmS, BR_MAIN[b]);
 
     const grp = (lab, i) => '<div class="pg"><span class="lab">' + lab + '</span><span class="chip big e' + stemEl(i % 10) + '">' + stemTxt(i % 10) + '</span><span class="chip big e' + BR_EL[i % 12] + '">' + brTxt(i % 12) + "</span></div>";
-    $("pillars").innerHTML = grp("일주", idx) + grp("월주", mp) + grp("연주", yp);
+    $("pillars").innerHTML = grp("시주", hp) + grp("일주", idx) + grp("월주", mp) + grp("연주", yp);
+    $("selSub").innerHTML += "<br>시주·월주·연주는 현재 " + pad(hh) + ":" + pad(mm) + " (한국 시간) 기준";
 
     /* 이 날에 든 절기 */
     const notes = [];
@@ -295,6 +301,15 @@ button.day.sel { background: var(--sel); }
     $("togLunar").setAttribute("aria-pressed", String(prefs.lunar));
     $("app").classList.toggle("nolunar", !prefs.lunar);
   }
+
+  /* 서버 시각: 응답의 Date 헤더로 기기 시계 오차를 보정, 실패하면 기기 시계 */
+  let clockSkew = 0;
+  const nowKst = () => Date.now() + clockSkew + 9 * 3600e3;   // KST 벽시계를 UTC 필드에 (core.js 규칙)
+  fetch(location.href, { method: "HEAD", cache: "no-store" }).then(r => {
+    const t = Date.parse(r.headers.get("Date"));
+    if (t) { clockSkew = t - Date.now(); renderPanel(); }
+  }).catch(() => {});
+  setInterval(renderPanel, 60000);   // 시주가 바뀌는 시각을 놓치지 않게 1분마다 갱신
 
   function render() {
     renderHead();
