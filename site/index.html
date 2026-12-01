@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>일진달력</title>
-<meta name="description" content="1900년부터 2070년까지 보는 일진달력. 매일의 일진, 십성, 음력, 24절기와 일주·월주·연주를 한 화면에서 확인하세요.">
+<title>일진록(日辰錄)</title>
+<meta name="description" content="1900년부터 2070년까지 보는 일진록. 매일의 일진, 십성, 음력, 24절기와 일주·월주·연주를 한 화면에서 확인하세요.">
 <link rel="canonical" href="https://example.com/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="일진달력"><meta property="og:title" content="일진달력">
-<meta property="og:description" content="1900년부터 2070년까지 보는 일진달력. 매일의 일진, 십성, 음력, 24절기와 일주·월주·연주를 한 화면에서 확인하세요."><meta property="og:url" content="https://example.com/">
+<meta property="og:site_name" content="일진록"><meta property="og:title" content="일진록(日辰錄)">
+<meta property="og:description" content="1900년부터 2070년까지 보는 일진록. 매일의 일진, 십성, 음력, 24절기와 일주·월주·연주를 한 화면에서 확인하세요."><meta property="og:url" content="https://example.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/style.css">
@@ -84,7 +84,7 @@ button.day.sel { background: var(--sel); }
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
 </head>
 <body>
-<header class="site-head"><div class="wrap"><a class="brand" href="/">음력달력<small>lunar calendar</small></a><button class="menu-btn" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="siteNav" onclick="var o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);document.getElementById('siteNav').classList.toggle('open',o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="site-nav" id="siteNav" aria-label="주 메뉴" onclick="if(event.target===this)document.querySelector('.menu-btn').click()"><a href="/" aria-current="page">달력</a><a href="/days.html">다가오는 날</a><a href="/guide/">가이드</a><a href="/about.html">소개</a></nav></div></header>
+<header class="site-head"><div class="wrap"><a class="brand" href="/">일진록(日辰錄)<small>lunar calendar</small></a><button class="menu-btn" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="siteNav" onclick="var o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);document.getElementById('siteNav').classList.toggle('open',o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="site-nav" id="siteNav" aria-label="주 메뉴" onclick="if(event.target===this)document.querySelector('.menu-btn').click()"><a href="/" aria-current="page">달력</a><a href="/days.html">다가오는 날</a><a href="/guide/">가이드</a><a href="/about.html">소개</a></nav></div></header>
 <main class="app" id="app">
   <header class="top">
     <button class="nav prev" id="prev" type="button" aria-label="이전 달">
@@ -139,7 +139,7 @@ button.day.sel { background: var(--sel); }
   
 </main>
 <section class="wrap below" aria-labelledby="about-cal">
-  <h2 id="about-cal">일진달력 사용법</h2>
+  <h2 id="about-cal">일진록 사용법</h2>
   <p>날짜 칸마다 그날의 일진(일주의 천간과 지지), 일간 기준 십성, 음력 날짜가 함께 표시됩니다. 칸을 누르면 아래에서 일주·월주·연주를 크게 볼 수 있고, 24절기가 든 날에는 절기 시각과 월주가 바뀌는 순간도 확인할 수 있습니다.</p>
   <p>십성은 내 일간을 기준으로 계산합니다. 하단의 &ldquo;내 일간&rdquo;에서 본인의 일간을 고르면 달력 전체의 십성이 바뀝니다. 선택한 일간, 한자 표시, 음력 표시는 이 기기의 브라우저에만 저장됩니다.</p>
   <p>1900년부터 2070년까지 보여 주며, 절기는 천문 계산(한국 표준시, 분 단위 반올림)으로 구합니다. 연주는 입춘, 월주는 12절을 기준으로 바뀝니다.</p>
@@ -153,7 +153,7 @@ button.day.sel { background: var(--sel); }
   </ul>
 </section>
 
-<footer class="site-foot"><div class="wrap"><nav aria-label="하단 메뉴"><a href="/">달력</a><a href="/days.html">다가오는 날</a><a href="/guide/">가이드</a><a href="/about.html">소개</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관</a></nav><p>일진, 십성, 음력, 절기 정보는 천문 계산과 전통 역법 규칙에 따른 참고용 자료입니다. 중요한 결정은 이 사이트의 결과만으로 내리지 마세요.</p><p>Copyright © 2026 일진달력. All rights reserved.</p><p>저작권 담당자: monet</p></div></footer>
+<footer class="site-foot"><div class="wrap"><nav aria-label="하단 메뉴"><a href="/">달력</a><a href="/days.html">다가오는 날</a><a href="/guide/">가이드</a><a href="/about.html">소개</a><a href="/privacy.html">개인정보처리방침</a><a href="/terms.html">이용약관</a></nav><p>일진, 십성, 음력, 절기 정보는 천문 계산과 전통 역법 규칙에 따른 참고용 자료입니다. 중요한 결정은 이 사이트의 결과만으로 내리지 마세요.</p><p>Copyright © 2026 monet. All rights reserved.</p></div></footer>
 <script src="/core.js"></script>
 <script>
 (function () {
@@ -281,7 +281,7 @@ button.day.sel { background: var(--sel); }
     $("nextLbl").textContent = nm + "월";
     $("prev").disabled = y === MIN_Y && m === 1;
     $("next").disabled = y === MAX_Y && m === 12;
-    document.title = "일진달력";
+    document.title = "일진록(日辰錄)";
   }
 
   function renderToggles() {
