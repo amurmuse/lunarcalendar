@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>일진록 월간 달력 시안</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#fff;color:#111;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif}
+button,select{font-family:inherit;color:#111}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid #CFCFCF;border-top:1px solid #CFCFCF}
+.wd{padding:7px 0;text-align:center;font-size:13px;font-weight:700;border-right:1px solid #CFCFCF;border-bottom:1px solid #CFCFCF}
+.cell{box-sizing:border-box;min-height:118px;padding:0;border:0;border-right:1px solid #CFCFCF;border-bottom:1px solid #CFCFCF;background:#fff;text-align:left;display:flex;flex-direction:column;cursor:pointer;border-radius:0;position:relative}
+.cell:disabled{cursor:default}
+.hd{display:flex;align-items:baseline;gap:5px;padding:4px 6px 3px;min-height:24px;flex-wrap:wrap}
+.gG{background:#DDEFE2}.gB{background:#F6DFD8}.gN{background:#fff}
+.sel{box-shadow:inset 0 0 0 2px #111}
+.dn{font-size:17px;font-weight:700;line-height:1.2}.sun{color:#C0392B}.sat{color:#1F5FA8}
+.meta{font-size:10.5px;color:#4A4A4A}.tag{font-size:10.5px;font-weight:700}
+.bd{padding:3px 6px 6px;display:flex;flex-direction:column;gap:2px;flex:1}
+.sal{font-size:11px;line-height:1.35}.s-hard{color:#B3261E;font-weight:700}.s-soft{color:#555}
+.ug{font-size:11px;color:#1B6B3A;line-height:1.35}.ub{font-size:11px;color:#B3261E;line-height:1.35}
+.mo{font-size:11px;font-weight:700;margin-top:auto}.mo-faint{font-weight:400;color:#666}
+.rx{position:absolute;left:0;right:0;bottom:0;border-bottom:3px dotted #7B5BB5}
+.hide{display:none!important}
+.ctl{box-sizing:border-box;min-height:40px;min-width:40px;padding:0 12px;border:1px solid #999;background:#fff;font-size:14px;border-radius:4px;cursor:pointer}
+.ctl[aria-pressed=true],.ctl.on{background:#111;color:#fff;border-color:#111}.ctl:disabled{color:#BBB;border-color:#DDD;cursor:default}
+.row{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid #E2E2E2}.lb{flex:none;width:96px;font-size:13px;font-weight:700}.vl{flex:1;min-width:0;font-size:14px;line-height:1.7}
+.pl{border:1px solid #CFCFCF;padding:7px 4px;text-align:center}.pl.on{background:#111;color:#fff}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:420px}
+.g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:560px;border-left:1px solid #CFCFCF;border-top:1px solid #CFCFCF}
+.u7{border-right:1px solid #CFCFCF;border-bottom:1px solid #CFCFCF;text-align:center;padding:6px 2px;font-size:13px}
+.uG{background:#DDEFE2;color:#1B6B3A;font-weight:700}.uB{background:#F6DFD8;color:#B3261E;font-weight:700}.uN{color:#777}
+.bdg{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:2px}
+.bG{background:#1E7A46;color:#fff}.bB{background:#B3261E;color:#fff}.bN{background:#EEE;color:#333}
+.sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px;border:1px solid #CFCFCF}
+@media(max-width:720px){.wrap{padding:0 8px}.cell{min-height:66px}.meta,.bd .sal,.ug,.ub,.mt,.tag{display:none}.dn{font-size:15px}.hd{padding:3px 4px}.bd{padding:2px 4px 5px}.lb{width:70px}.bignum{font-size:44px!important}}
+</style>
+</helmet>
+<div style="width:100%;background:#fff;padding-bottom:40px;box-sizing:border-box">
+
+<div style="border-bottom:1px solid #DDD">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;min-height:56px">
+<a href="#" style="font-weight:700;font-size:18px;color:#111;text-decoration:none">일진록 <span style="font-weight:400;font-size:13px;color:#555">日辰錄</span></a>
+<nav style="display:flex;gap:2px;flex-wrap:wrap">
+<a href="#" style="padding:14px 10px;font-size:14px;font-weight:700;color:#111;text-decoration:none">달력</a>
+<a href="#" style="padding:14px 10px;font-size:14px;color:#555;text-decoration:none">다가오는 날</a>
+<a href="#" style="padding:14px 10px;font-size:14px;color:#555;text-decoration:none">가이드</a>
+<a href="#" style="padding:14px 10px;font-size:14px;color:#555;text-decoration:none">소개</a>
+</nav>
+</div>
+</div>
+
+<div class="wrap" style="padding-top:20px;display:flex;flex-direction:column;gap:18px">
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-size:13px;color:#555">내 일간을 선택하세요.</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+<sc-for list="{{gans}}" as="g" hint-placeholder-count="10">
+<button class="ctl {{g.cls}}" onClick="{{g.pick}}" aria-label="{{g.label}}">{{g.h}}</button>
+</sc-for>
+<span style="width:1px;height:24px;background:#CCC;margin:0 6px"></span>
+<button class="ctl" aria-pressed="{{ten}}" onClick="{{togTen}}">십성</button>
+<button class="ctl" aria-pressed="{{lun}}" onClick="{{togLun}}">음력</button>
+<button class="ctl" aria-pressed="{{han}}" onClick="{{togHan}}">한자</button>
+<button class="ctl" aria-pressed="{{son}}" onClick="{{togSon}}">손 없는 날</button>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid #111">
+<div style="display:flex;align-items:flex-end;gap:16px">
+<div class="bignum" style="font-size:64px;font-weight:700;line-height:1">{{banner.num}}</div>
+<div style="padding-bottom:4px"><div style="font-size:20px;font-weight:700">{{banner.title}}</div><div style="font-size:14px;color:#444">{{banner.sub}}</div></div>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+<label style="font-size:13px;color:#555" for="ysel">연도</label>
+<select id="ysel" class="ctl" value="{{selY}}" onChange="{{onYear}}">
+<sc-for list="{{yearOpts}}" as="o" hint-placeholder-count="20"><option value="{{o.v}}">{{o.t}}</option></sc-for>
+</select>
+<label style="font-size:13px;color:#555" for="msel">월</label>
+<select id="msel" class="ctl" value="{{selM}}" onChange="{{onMonth}}">
+<sc-for list="{{monthOpts}}" as="o" hint-placeholder-count="12"><option value="{{o.v}}">{{o.t}}</option></sc-for>
+</select>
+<button class="ctl" aria-label="이전 달" disabled="{{prevDis}}" onClick="{{prevM}}">‹</button>
+<button class="ctl" aria-label="다음 달" disabled="{{nextDis}}" onClick="{{nextM}}">›</button>
+<button class="ctl" onClick="{{goToday}}">오늘</button>
+</div>
+</div>
+
+<div>
+<div class="cal" style="border-bottom:0">
+<div class="wd sun">일</div><div class="wd">월</div><div class="wd">화</div><div class="wd">수</div><div class="wd">목</div><div class="wd">금</div><div class="wd sat">토</div>
+</div>
+<div class="cal" style="border-top:0">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+<button class="cell {{c.selCls}}" onClick="{{c.pick}}" disabled="{{c.empty}}" aria-label="{{c.label}}">
+<div class="hd {{c.gCls}}"><span class="dn {{c.dCls}}">{{c.day}}</span><span class="meta">{{c.meta}}</span><span class="tag {{c.tagCls}}">{{c.tag}}</span></div>
+<div class="bd">
+<div class="sal"><span class="s-hard">{{c.hard}}</span> <span class="s-soft">{{c.soft}}</span></div>
+<div class="ug">{{c.ug}}</div>
+<div class="ub">{{c.ub}}</div>
+<div class="mo {{c.moCls}}"><span aria-hidden="true">{{c.moG}}</span> <span class="mt">{{c.moT}}</span></div>
+</div>
+<div class="{{c.rxCls}}"></div>
+</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#444;padding-top:8px">
+<span><span class="sw gG"></span>길한 날</span><span><span class="sw gN"></span>평범한 날</span><span><span class="sw gB"></span>주의할 날</span>
+<span><b style="color:#B3261E">빨간 글씨</b> 강한 흉일(월파·복단)</span><span style="color:#555">회색 글씨: 약한 표시(천강·월기·대공망)</span>
+<span><span style="display:inline-block;width:22px;border-bottom:3px dotted #7B5BB5;vertical-align:3px;margin-right:4px"></span>수성 역행 기간</span>
+<span>● 신월 ○ 만월</span>
+</div>
+</div>
+
+<div>
+<div style="display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:2px solid #111"><span style="font-size:16px;font-weight:700">{{sel.title}}</span><span class="bdg {{sel.bCls}}">{{sel.status}}</span></div>
+<div class="row"><div class="lb">판정 근거</div><div class="vl">{{sel.reason}}</div></div>
+<div class="row"><div class="lb">음력·절기</div><div class="vl">{{sel.sub}}</div></div>
+<div class="row"><div class="lb">사주</div><div class="vl"><div class="g4">
+<sc-for list="{{pillars}}" as="p" hint-placeholder-count="4"><div class="pl {{p.cls}}"><div style="font-size:12px">{{p.k}}</div><div style="font-size:21px;font-weight:700;line-height:1.3">{{p.hz}}</div><div style="font-size:12px">{{p.hg}}</div></div></sc-for>
+</div><div style="font-size:13px;color:#555;margin-top:4px">{{sel.ten}}</div></div></div>
+<div class="row"><div class="lb">용도별</div><div class="vl"><div class="g7">
+<sc-for list="{{sel.uses}}" as="u" hint-placeholder-count="7"><div class="u7 {{u.cls}}"><div>{{u.t}}</div><div style="font-size:12px">{{u.s}}</div></div></sc-for>
+</div></div></div>
+<div class="row"><div class="lb">신살</div><div class="vl"><sc-for list="{{sel.sals}}" as="s" hint-placeholder-count="1"><div><b>{{s.t}}</b> · {{s.d}}</div></sc-for><span>{{sel.salNone}}</span></div></div>
+<div class="row"><div class="lb">천문</div><div class="vl"><sc-for list="{{sel.astro}}" as="s" hint-placeholder-count="1"><div>{{s.t}}</div></sc-for><span>{{sel.astroNone}}</span></div></div>
+</div>
+
+<div>
+<div style="font-size:16px;font-weight:700;padding-bottom:8px;border-bottom:2px solid #111">이달 요약</div>
+<div class="row"><div class="lb">날짜 구분</div><div class="vl"><span class="bdg bG">길</span> {{sum.g}}일 &nbsp; <span class="bdg bN">평범</span> {{sum.n}}일 &nbsp; <span class="bdg bB">주의</span> {{sum.b}}일</div></div>
+<div class="row"><div class="lb">태양 별자리</div><div class="vl">{{sum.sun}}</div></div>
+<div class="row"><div class="lb">달</div><div class="vl"><sc-for list="{{sum.moons}}" as="m" hint-placeholder-count="2"><div>{{m.t}}</div></sc-for></div></div>
+<div class="row {{sum.eclCls}}"><div class="lb">일식·월식</div><div class="vl"><sc-for list="{{sum.ecl}}" as="m" hint-placeholder-count="1"><div>{{m.t}}</div></sc-for></div></div>
+<div class="row"><div class="lb">행성 역행</div><div class="vl"><sc-for list="{{sum.rx}}" as="m" hint-placeholder-count="1"><div>{{m.t}}</div></sc-for><span>{{sum.rxNone}}</span></div></div>
+<div class="row"><div class="lb">절기·공휴일</div><div class="vl"><sc-for list="{{sum.days}}" as="m" hint-placeholder-count="3"><div>{{m.t}}</div></sc-for></div></div>
+</div>
+
+<div>
+<div style="font-size:16px;font-weight:700;padding-bottom:8px;border-bottom:2px solid #111">다가오는 날 <span style="font-size:13px;font-weight:400;color:#555">{{upFrom}}</span></div>
+<sc-for list="{{upcoming}}" as="u" hint-placeholder-count="5">
+<div class="row"><div class="lb" style="width:110px">{{u.d}}</div><div class="vl">{{u.t}}</div></div>
+</sc-for>
+<div style="padding-top:14px;text-align:center"><button class="ctl" style="padding:0 24px" onClick="{{togMore}}">{{moreLabel}}</button></div>
+</div>
+
+<div style="font-size:12px;color:#555;line-height:1.7;padding-top:12px;border-top:1px solid #DDD">절기·신월/만월·일식/월식·행성 역행은 Swiss Ephemeris로 계산했고, 음력은 한국천문연구원 기준 데이터입니다. 길·주의 구분과 용도별 표시는 12건제·황도/흑도와 신살 5종에 따른 자체 규칙이며 원전의 단일 표가 아닙니다. 공휴일은 2026년 개정 규정 기준이며 2027년 이후 선거일·임시공휴일은 들어 있지 않습니다. 참고용 자료입니다.</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2600}}'>
+const DATA = /*DATA*/;
+const H = '甲乙丙丁戊己庚辛壬癸', Hk = '갑을병정무기경신임계', B = '子丑寅卯辰巳午未申酉戌亥', Bk = '자축인묘진사오미신유술해';
+const W = '일월화수목금토', USES = ['모임','결혼','이사','개업','거래','여행','수술'], JC = '建除滿平定執破危成收開閉';
+const HDN = ['청룡','명당','천형','주작','금궤','천덕','백호','옥당','천뢰','현무','사명','구진'], HDG = [0,1,4,5,7,10];
+const HDS = {0:8,6:8,1:10,7:10,2:0,8:0,3:2,9:2,4:4,10:4,5:6,11:6}, TG = {2:5,3:0,4:7,5:2,6:9,7:4,8:11,9:6,10:1,11:8,0:3,1:10};
+const FD = {0:[0,5],1:[7],2:[2,9],3:[4,11],4:[6,1],5:[8],6:[10,3]};
+const DGM = ['甲午','甲申','甲戌','乙丑','乙酉','乙亥','壬子','壬寅','壬辰','癸卯','癸巳','癸未'];
+const SU = '角亢氐房心尾箕斗牛女虛危室壁奎婁胃昴畢觜參井鬼柳星張翼軫';
+const JG = {'建':['여행'],'除':['모임','이사','여행','수술'],'滿':['모임','결혼','개업','거래'],'平':[],'定':['모임','결혼','이사','개업','거래'],'執':['거래'],'破':[],'危':[],'成':USES,'收':['모임','거래'],'開':USES,'閉':[]};
+const JB = {'建':['결혼','이사','수술'],'除':[],'滿':['수술'],'平':['결혼','개업'],'定':[],'執':['이사','여행'],'破':USES,'危':['결혼','여행','수술'],'成':[],'收':['개업','수술'],'開':[],'閉':['결혼','이사','개업','거래','여행','수술']};
+const TERMS = ['소한','대한','입춘','우수','경칩','춘분','청명','곡우','입하','소만','망종','하지','소서','대서','입추','처서','백로','추분','한로','상강','입동','소설','대설','동지'];
+const SIGN = ['양자리','황소자리','쌍둥이자리','게자리','사자자리','처녀자리','천칭자리','전갈자리','사수자리','염소자리','물병자리','물고기자리'];
+const ECL = {ST:'개기일식',SA:'금환일식',SH:'금환개기일식',SP:'부분일식',LT:'개기월식',LP:'부분월식',LN:'반영월식'};
+const PLN = {me:'수성',ve:'금성',ma:'화성'};
+const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const D0 = Date.UTC(2026, 0, 1), N = DATA.n;
+const dateOf = (n) => new Date(D0 + n * 86400000);
+const nOf = (y, m, d) => Math.round((Date.UTC(y, m, d) - D0) / 86400000);
+// ---- 일별 기본값 미리 계산 ----
+const LUN = [], MB = [], YP = [], MP = [], TERM = {}, MOON = {}, EC = {}, HOL = {}, RXME = {};
+(() => {
+  let li = 0;
+  for (let n = 0; n < N; n++) { while (li + 1 < DATA.L.length && DATA.L[li + 1][0] <= n) li++; const L = DATA.L[li]; LUN.push([L[1], n - L[0] + 1, L[2]]); }
+  const JB2 = {0:1,2:2,4:3,6:4,8:5,10:6,12:7,14:8,16:9,18:10,20:11,22:0};
+  const jie = DATA.T.filter((t) => t[1] % 2 === 0);
+  let ji = 0;
+  for (let n = 0; n < N; n++) { while (ji + 1 < jie.length && jie[ji + 1][0] <= n) ji++; MB.push(JB2[jie[ji][1]]); }
+  const ip = DATA.T.filter((t) => t[1] === 2);
+  for (let n = 0; n < N; n++) {
+    const d = dateOf(n), yy = d.getUTCFullYear(); const p = ip.find((t) => dateOf(t[0]).getUTCFullYear() === yy);
+    const y = n >= p[0] ? yy : yy - 1, ys = ((y - 4) % 10 + 10) % 10;
+    const ms = ([2,4,6,8,0][ys % 5] + ((MB[n] - 2) % 12 + 12) % 12) % 10;
+    YP.push(((y - 4) % 60 + 60) % 60); let mi = 0; while (!(mi % 10 === ms && mi % 12 === MB[n])) mi++; MP.push(mi);
+  }
+  DATA.T.forEach((t) => { TERM[t[0]] = t; }); DATA.M.forEach((m) => { MOON[m[0]] = m; }); DATA.E.forEach((e) => { EC[e[0]] = e; }); DATA.H.forEach((h) => { HOL[h[0]] = h[1]; });
+  DATA.R.me.forEach((r) => { for (let n = r[0]; n <= r[1]; n++) RXME[n] = r; });
+})();
+const gzs = (i, han) => han ? H[i % 10] + B[i % 12] : Hk[i % 10] + Bk[i % 12];
+const tenOf = (g, s) => { const same = (g % 2) === (s % 2), d = ((s >> 1) - (g >> 1) + 5) % 5; return [same ? '비견' : '겁재', same ? '식신' : '상관', same ? '편재' : '정재', same ? '편관' : '정관', same ? '편인' : '정인'][d]; };
+const fmt = (n) => { const d = dateOf(n); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + ' (' + W[d.getUTCDay()] + ')'; };
+// ---- 판정 규칙 (rules.py와 동일) ----
+function judge(n) {
+  const g = (DATA.gz0 + n) % 60, b = g % 12, mb = MB[n], wd = dateOf(n).getUTCDay(), ld = LUN[n][1], gz = H[g % 10] + B[b];
+  const jc = JC[((b - mb) % 12 + 12) % 12], hd = ((b - HDS[mb]) % 12 + 12) % 12, isHd = HDG.includes(hd);
+  const f = { wolpa: jc === '破', bokdan: FD[wd].includes(b), cheongang: b === TG[mb], daegongmang: DGM.includes(gz), wolgi: [5,14,23].includes(ld) };
+  let good = new Set(JG[jc]), bad = new Set(JB[jc]);
+  const caution = (xs) => xs.forEach((x) => { good.delete(x); bad.add(x); });
+  if (f.wolpa) { good = new Set(); bad = new Set(USES); } else if (f.bokdan) caution(['결혼','이사','개업','거래','수술']);
+  if (f.cheongang && !isHd) caution(['결혼','개업']);
+  if (f.wolgi) caution(['결혼']);
+  if (f.daegongmang) caution(['개업','거래']);
+  const weak = (f.cheongang || f.wolgi) && !isHd;
+  let grade = 'N';
+  if (f.wolpa || f.bokdan) grade = 'B';
+  else if (!f.daegongmang && !weak && (('除定滿成開'.includes(jc) && isHd) || '成開'.includes(jc))) grade = 'G';
+  const uses = USES.map((u) => bad.has(u) ? 'b' : (good.has(u) ? 'g' : '-')).join('');
+  return { g, jc, hd, isHd, f, grade, uses, ld };
+}
+const SAL = { wolpa: ['월파일', '그 달의 기운과 정면으로 부딪치는 날. 대부분의 일을 피합니다.'], bokdan: ['복단일', '끊고 막히는 날. 혼인·이사·개업·계약·수술 같은 시작을 피합니다.'],
+  cheongang: ['천강일', '약한 흉신. 황도와 겹치면 흉이 풀리는 것으로 봅니다.'], wolgi: ['월기일', '음력 5·14·23일. 약한 흉신으로 혼인을 피합니다.'],
+  daegongmang: ['대공망', '신이 자리를 비우는 날. 이장·수리에는 무방하고 개업·매매·투자는 피한다는 자료가 있습니다(자료마다 다름).'] };
+const SALK = ['wolpa','bokdan','cheongang','wolgi','daegongmang'];
+const listTxt = (xs) => xs.length > 3 ? xs.slice(0, 3).join('·') + ' 외 ' + (xs.length - 3) : xs.join('·');
+
+class Component extends DCLogic {
+constructor(...a) { super(...a);
+  const now = new Date(), t = nOf(now.getFullYear(), now.getMonth(), now.getDate());
+  const today = t >= 0 && t < N ? t : 0, d = dateOf(today);
+  this.state = { y: d.getUTCFullYear(), m: d.getUTCMonth(), sel: today, gan: 3, ten: false, lun: true, han: true, son: false, more: false };
+}
+renderVals() {
+const S = this.state, y0 = S.y, mo0 = S.m;
+const days = new Date(Date.UTC(y0, mo0 + 1, 0)).getUTCDate(), first = new Date(Date.UTC(y0, mo0, 1)).getUTCDay(), nF = nOf(y0, mo0, 1);
+const total = Math.ceil((first + days) / 7) * 7;
+const cells = [], sum = { g: 0, n: 0, b: 0, moons: [], ecl: [], days: [] };
+for (let i = 0; i < total; i++) {
+  const d = i - first + 1;
+  if (d < 1 || d > days) { cells.push({ empty: true, pick: () => {}, label: '', selCls: '', gCls: 'gN', day: '', dCls: '', meta: '', tag: '', tagCls: '', hard: '', soft: '', ug: '', ub: '', moCls: 'hide', moG: '', moT: '', rxCls: 'hide' }); continue; }
+  const n = nF + d - 1, r = judge(n), wd = (first + d - 1) % 7, lu = LUN[n];
+  if (r.grade === 'G') sum.g++; else if (r.grade === 'B') sum.b++; else sum.n++;
+  const hol = HOL[n], tm = TERM[n], mn = MOON[n], ec = EC[n];
+  const hard = [r.f.wolpa ? '월파일' : '', r.f.bokdan ? '복단일' : ''].filter(Boolean).join(' ');
+  const soft = [r.f.cheongang ? '천강일' : '', r.f.wolgi ? '월기일' : '', r.f.daegongmang ? '대공망' : '', S.son && lu[1] % 10 % 9 === 0 ? '손 없음' : ''].filter(Boolean).join(' ');
+  const gl = USES.filter((u, k) => r.uses[k] === 'g'), bl = USES.filter((u, k) => r.uses[k] === 'b');
+  let moG = '', moT = '', moCls = 'hide';
+  if (ec) { moCls = ec[1] === 'LN' ? 'mo-faint' : ''; moG = ec[1][0] === 'S' ? '●' : '○'; moT = ECL[ec[1]]; }
+  else if (mn) { moCls = ''; moG = mn[1] === 0 ? '●' : '○'; moT = SIGN[mn[2]] + ' ' + (mn[1] === 0 ? '신월' : '만월'); }
+  if (mn) sum.moons.push({ t: (mn[1] === 0 ? '● 신월 ' : '○ 만월 ') + fmt(n) + ' ' + mn[3] + ' · ' + SIGN[mn[2]] + ' · 음력 ' + lu[0] + '.' + lu[1] });
+  if (ec) sum.ecl.push({ t: ECL[ec[1]] + ' ' + fmt(n) + ' ' + ec[2] + ' (한국 시간, 최대식)' + (ec[1] === 'LN' ? ' · 반영 식분 ' + ec[3] + (ec[3] < 0.2 ? ', 맨눈으로 거의 안 보임' : '') : '') });
+  if (tm) sum.days.push({ t: fmt(n) + ' ' + TERMS[tm[1]] + ' ' + tm[2] });
+  if (hol) sum.days.push({ t: fmt(n) + ' ' + hol });
+  cells.push({ empty: false, pick: () => this.setState({ sel: n }), selCls: S.sel === n ? 'sel' : '', gCls: 'g' + r.grade,
+    label: (mo0 + 1) + '월 ' + d + '일 ' + gzs(r.g, false) + '일 ' + (r.grade === 'G' ? '길한 날' : r.grade === 'B' ? '주의할 날' : '평범한 날'),
+    day: String(d), dCls: (wd === 0 || hol) ? 'sun' : (wd === 6 ? 'sat' : ''),
+    meta: (S.lun ? (lu[2] ? '윤' : '') + lu[0] + '.' + lu[1] + ' / ' : '') + gzs(r.g, S.han) + (S.ten ? ' ' + tenOf(S.gan, r.g % 10) : ''),
+    tag: hol ? hol : (tm ? TERMS[tm[1]] : ''), tagCls: hol ? 'sun' : '',
+    hard, soft, ug: r.f.wolpa ? '' : (gl.length ? '길 ' + listTxt(gl) : ''), ub: r.f.wolpa ? '주의 모든 용도' : (bl.length ? '주의 ' + listTxt(bl) : ''),
+    moCls, moG, moT, rxCls: RXME[n] ? 'rx' : 'hide' });
+}
+// 태양 별자리 (중기 = 별자리 경계)
+const zq = DATA.T.filter((t) => t[1] % 2 === 1);
+const nL = nF + days - 1, prevZ = zq.filter((t) => t[0] < nF).pop(), inZ = zq.filter((t) => t[0] >= nF && t[0] <= nL);
+const zSign = (t) => SIGN[(Math.floor(((t[1] - 1) / 2)) + 10) % 12];
+sum.sun = (prevZ ? zSign(prevZ) : '') + inZ.map((t) => ' → ' + fmt(t[0]) + ' ' + t[2] + ' ' + zSign(t) + ' 진입').join('');
+sum.rx = []; Object.keys(PLN).forEach((k) => DATA.R[k].forEach((r) => { if (r[1] >= nF && r[0] <= nL) sum.rx.push({ t: PLN[k] + ' 역행 ' + fmt(r[0]) + ' ' + r[4] + ' ~ ' + fmt(r[1]) + ' ' + r[5] + ' (' + SIGN[r[2]] + (r[2] !== r[3] ? '→' + SIGN[r[3]] : '') + ')' }); }));
+sum.rxNone = sum.rx.length ? '' : '이달에는 수성·금성·화성 역행이 없습니다.';
+sum.eclCls = sum.ecl.length ? '' : 'hide';
+const mid = nF + 14;
+const banner = { num: String(mo0 + 1), title: y0 + ' ' + MON[mo0], sub: gzs(MP[mid], true) + '月 · ' + gzs(YP[mid], true) + '年' + (sum.ecl.length ? ' · ' + sum.ecl.map((e) => e.t.split(' ')[0]).join(', ') : '') };
+// 선택한 날
+const sn = S.sel, r = judge(sn), lu = LUN[sn], sd = dateOf(sn);
+const gl = USES.filter((u, k) => r.uses[k] === 'g'), bl = USES.filter((u, k) => r.uses[k] === 'b');
+const sals = SALK.filter((k) => r.f[k]).map((k) => ({ t: SAL[k][0] + ((k === 'cheongang' || k === 'wolgi') ? (r.isHd ? ' (황도로 제화)' : ' (흑도, 제화 안 됨)') : ''), d: SAL[k][1] }));
+let reason = '12건제 ' + r.jc + ' · ' + (r.isHd ? '황도 ' : '흑도 ') + HDN[r.hd];
+if (r.grade === 'B') reason += ' · ' + [r.f.wolpa ? '월파일' : '', r.f.bokdan ? '복단일' : ''].filter(Boolean).join('·') + ' → 주의';
+else if (r.grade === 'G') reason += ' · 강한 흉살 없음 → 길';
+else reason += ' · ' + (r.f.daegongmang ? '대공망(중립)' : ((r.f.cheongang || r.f.wolgi) && !r.isHd) ? '약한 흉살' : '길 조건 미달') + ' → 평범';
+const astro = [];
+if (MOON[sn]) astro.push({ t: (MOON[sn][1] === 0 ? '신월 ' : '만월 ') + MOON[sn][3] + ' · ' + SIGN[MOON[sn][2]] });
+if (EC[sn]) astro.push({ t: ECL[EC[sn][1]] + ' ' + EC[sn][2] + (EC[sn][1] === 'LN' ? ' (반영 식분 ' + EC[sn][3] + ')' : '') });
+Object.keys(PLN).forEach((k) => DATA.R[k].forEach((x) => { if (sn >= x[0] && sn <= x[1]) astro.push({ t: PLN[k] + ' 역행 중 (' + fmt(x[0]) + ' ~ ' + fmt(x[1]) + ')' + (sn === x[0] ? ' · 오늘 역행 시작 ' + x[4] : sn === x[1] ? ' · 오늘 순행 전환 ' + x[5] : '') }); }));
+const sel = { title: sd.getUTCFullYear() + '년 ' + (sd.getUTCMonth() + 1) + '월 ' + sd.getUTCDate() + '일 (' + W[sd.getUTCDay()] + ')',
+  status: r.grade === 'G' ? '길한 날' : r.grade === 'B' ? '주의할 날' : '평범한 날', bCls: 'b' + r.grade, reason,
+  sub: '음력 ' + (lu[2] ? '윤' : '') + lu[0] + '월 ' + lu[1] + '일' + (lu[1] % 10 % 9 === 0 ? ' · 손 없는 날' : '') + (TERM[sn] ? ' · ' + TERMS[TERM[sn][1]] + ' ' + TERM[sn][2] : '') + (HOL[sn] ? ' · ' + HOL[sn] : ''),
+  ten: '내 일간 ' + H[S.gan] + ' 기준 일진 십성: ' + tenOf(S.gan, r.g % 10) + ' · 28수 ' + SU[((sn - 7) % 28 + 28) % 28],
+  uses: USES.map((u, k) => ({ t: u, s: r.uses[k] === 'g' ? '길' : r.uses[k] === 'b' ? '주의' : '–', cls: r.uses[k] === 'g' ? 'uG' : r.uses[k] === 'b' ? 'uB' : 'uN' })),
+  sals, salNone: sals.length ? '' : '표시할 신살 없음', astro, astroNone: astro.length ? '' : '특별한 천문 이벤트 없음' };
+const pillars = [{ k: '연주', i: YP[sn] }, { k: '월주', i: MP[sn] }, { k: '일주', i: r.g, on: 1 }].map((p) => ({ k: p.k, hz: gzs(p.i, true), hg: gzs(p.i, false), cls: p.on ? 'on' : '' })).concat([{ k: '시주', hz: '—', hg: '시간 선택', cls: '' }]);
+// 다가오는 날
+const ev = [];
+for (let n = sn; n < Math.min(N + 90, sn + 400) && ev.length < 40; n++) {
+  if (HOL[n]) ev.push({ n, t: HOL[n] });
+  if (TERM[n]) ev.push({ n, t: TERMS[TERM[n][1]] + ' ' + TERM[n][2] });
+  if (EC[n]) ev.push({ n, t: ECL[EC[n][1]] + ' ' + EC[n][2] });
+  else if (MOON[n]) ev.push({ n, t: (MOON[n][1] === 0 ? '신월 · ' : '만월 · ') + SIGN[MOON[n][2]] });
+  Object.keys(PLN).forEach((k) => DATA.R[k].forEach((x) => { if (x[0] === n) ev.push({ n, t: PLN[k] + ' 역행 시작 ' + x[4] }); if (x[1] === n) ev.push({ n, t: PLN[k] + ' 순행 전환 ' + x[5] }); }));
+}
+const upcoming = ev.slice(0, S.more ? 15 : 5).map((e) => ({ d: (dateOf(e.n).getUTCFullYear() !== y0 ? dateOf(e.n).getUTCFullYear() + '. ' : '') + fmt(e.n), t: e.t }));
+const setYM = (y, m) => { if (y < 2026 || y > 2045) return; this.setState({ y, m, sel: nOf(y, m, 1) }); };
+return { cells, banner, sel, pillars, sum, upcoming, upFrom: fmt(sn) + '부터', moreLabel: S.more ? '접기' : '다가오는 날 더보기', togMore: () => this.setState({ more: !S.more }),
+  selY: String(y0), selM: String(mo0),
+  yearOpts: Array.from({ length: 20 }, (_, i) => ({ v: String(2026 + i), t: (2026 + i) + '년' })),
+  monthOpts: Array.from({ length: 12 }, (_, i) => ({ v: String(i), t: (i + 1) + '월' })),
+  onYear: (e) => setYM(+e.target.value, mo0), onMonth: (e) => setYM(y0, +e.target.value),
+  prevDis: y0 === 2026 && mo0 === 0, nextDis: y0 === 2045 && mo0 === 11,
+  prevM: () => mo0 === 0 ? setYM(y0 - 1, 11) : setYM(y0, mo0 - 1), nextM: () => mo0 === 11 ? setYM(y0 + 1, 0) : setYM(y0, mo0 + 1),
+  goToday: () => { const now = new Date(), t = nOf(now.getFullYear(), now.getMonth(), now.getDate()); if (t >= 0 && t < N) { const d = dateOf(t); this.setState({ y: d.getUTCFullYear(), m: d.getUTCMonth(), sel: t }); } },
+  gans: H.split('').map((h, i) => ({ h, label: Hk[i] + ' 일간 선택', cls: i === S.gan ? 'on' : '', pick: () => this.setState({ gan: i }) })),
+  ten: S.ten, lun: S.lun, han: S.han, son: S.son,
+  togTen: () => this.setState({ ten: !S.ten }), togLun: () => this.setState({ lun: !S.lun }), togHan: () => this.setState({ han: !S.han }), togSon: () => this.setState({ son: !S.son }) };
+}
+}
+</script>
+</body>
+</html>

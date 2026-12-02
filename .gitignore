@@ -1,3 +1,6 @@
 참고용/
 .claude/
 __pycache__/
+scripts/taekil/out/
+scripts/taekil/__pycache__/
+scripts/taekil/harness*.js

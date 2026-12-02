@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>일진록 달력 (일진·좋은 날)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*SITECSS*/
+.hide{display:none!important}
+button.cell{display:block;padding:0;background:none;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:default}
+.mode{display:flex;justify-content:center;align-items:center;margin:0 0 28px}.mode button{border:0;background:transparent;padding:8px 18px;border-radius:10px;font-size:16px;font-weight:500;color:var(--muted);cursor:pointer;transition:background-color .18s,color .18s}.mode button:hover{background:var(--pill)}.mode button:active{background:color-mix(in srgb,var(--fg) 12%,transparent)}.mode button[aria-pressed=true]{color:var(--fg);font-weight:700}.mode i{width:1px;height:16px;background:var(--line);margin:0 4px}
+.gd-uses{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:640px;margin:0 auto}.gd-use{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 2px 10px;border:0;border-radius:14px;background:transparent;color:var(--muted);font-size:14px;font-weight:500;cursor:pointer;transition:background-color .18s,color .18s}.gd-use svg{width:24px;height:24px}.gd-use:hover{background:var(--pill)}.gd-use:active{background:color-mix(in srgb,var(--fg) 12%,transparent)}.gd-use[aria-pressed=true]{background:var(--pill);color:var(--fg);font-weight:700}.gd-use[aria-pressed=true] svg{color:var(--accent)}
+.gd-day{container-type:inline-size;position:relative;display:block;aspect-ratio:1/1.4;padding:0;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;text-align:left}.gd-day:disabled{cursor:default}.gd-G{background:color-mix(in srgb,var(--ok) 13%,var(--bg))}.gd-B{background:color-mix(in srgb,var(--sun) 11%,var(--bg))}.gd-day.gd-sel{box-shadow:inset 0 0 0 2px var(--fg)}
+.gd-in{display:flex;justify-content:space-between;height:100%;padding:6cqw 5cqw 5cqw 6cqw}.gd-l,.gd-r{display:flex;flex-direction:column;min-width:0}.gd-l{justify-content:space-between;align-items:flex-start}.gd-t2{display:flex;flex-direction:column;gap:4cqw;align-items:flex-start}.gd-r{align-items:flex-end;gap:4cqw}
+.gd-dn{font-size:max(14px,31cqw);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}.gd-sun .gd-dn{color:var(--sun)}.gd-today .gd-dn{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--accent)}.gd-lu{display:flex;flex-direction:column;align-items:center;font-size:max(7.5px,16cqw);line-height:1.12;color:var(--muted);font-variant-numeric:tabular-nums}.gd-day .tm{width:max(7px,11cqw);height:max(7px,11cqw)}
+.gd-gb{display:grid;place-items:center;min-width:34cqw;height:30cqw;padding:0 5cqw;border-radius:9cqw;font-size:max(9px,18cqw);font-weight:700;color:#fff;line-height:1}.gd-gbG{background:var(--ok)}.gd-gbB{background:var(--sun)}.gd-mo{font-size:max(9px,17cqw);line-height:1}.gd-mo.faint{color:var(--muted)}
+.gd-nt{position:absolute;left:6cqw;right:4cqw;bottom:9cqw;font-size:max(8px,14.5cqw);line-height:1.15;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gd-nt.red{color:var(--sun);font-weight:700}.gd-rx{position:absolute;left:0;right:0;bottom:2px;border-bottom:2px dotted #8b6fd6}
+.gd-sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;border:0;background:none;font-size:15px;color:var(--fg);cursor:pointer}.gd-sw .tr{position:relative;width:38px;height:22px;border-radius:11px;background:var(--faint);transition:background-color .18s}.gd-sw .tr::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .18s}.gd-sw[aria-pressed=true] .tr{background:var(--ok)}.gd-sw[aria-pressed=true] .tr::after{transform:translateX(16px)}
+.gd-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;border-radius:12px;font-size:14px;font-weight:700;line-height:1.3}.gd-tile small{font-size:12px;font-weight:500}.gd-tG{background:color-mix(in srgb,var(--ok) 14%,var(--bg));color:var(--ok)}.gd-tB{background:color-mix(in srgb,var(--sun) 12%,var(--bg));color:var(--sun)}.gd-tN{background:var(--pill);color:var(--muted)}.gd-tile.cur{box-shadow:inset 0 0 0 2px currentColor}
+.gd-chip{width:44px;height:42px;border-radius:12px;font-size:24px}
+.gd-box{padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.65}.gd-box b{display:block;font-size:15px;margin-bottom:4px}.gd-box div{color:var(--muted)}
+.gd-ev{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px}.gd-ev li{display:grid;grid-template-columns:14px 1fr;column-gap:7px;align-items:center}.gd-ev b{font-size:15px;font-weight:700}.gd-ev time{grid-column:2;font-size:13px;color:var(--muted)}.gd-ev .ic{width:12px;height:12px;border-radius:50%}.icH{background:var(--sun)}.icM{background:var(--fg)}.icF{border:1.5px solid var(--fg)}.icE{background:var(--earth)}.icR{border-radius:0!important;height:0!important;border-bottom:2px dotted #8b6fd6}
+@media (max-width:640px){.gd-uses{grid-template-columns:repeat(4,minmax(0,1fr))}.gd-u7{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+</style>
+</helmet>
+<div style="width:100%;min-height:100vh;background:var(--bg);color:var(--fg)">
+<header class="site-head"><div class="wrap"><a class="brand" href="#">일진록(日辰錄)<small>lunar calendar</small></a><button class="menu-btn" type="button" aria-label="메뉴" aria-expanded="{{menu}}" onClick="{{togMenu}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="site-nav {{menuCls}}" aria-label="주 메뉴"><a href="#" aria-current="page">달력</a><a href="#">다가오는 날</a><a href="#">가이드</a><a href="#">소개</a></nav></div></header>
+
+<main class="app {{appCls}}">
+<div class="mode" role="group" aria-label="달력 종류"><button aria-pressed="{{isIlj}}" onClick="{{toIlj}}">일진 달력</button><i aria-hidden="true"></i><button aria-pressed="{{isGood}}" onClick="{{toGood}}">좋은 날 달력</button></div>
+
+<sc-if value="{{isIlj}}" hint-placeholder-val="{{ true }}">
+<div class="dmh">내 일간을 선택하세요.<small>{{dmName}}</small></div>
+<div class="dml" role="group" aria-label="내 일간 선택"><sc-for list="{{dms}}" as="g" hint-placeholder-count="10"><button type="button" class="dmb {{g.cls}}" aria-pressed="{{g.on}}" aria-label="{{g.label}}" onClick="{{g.pick}}">{{g.t}}</button></sc-for></div>
+</sc-if>
+<sc-if value="{{isGood}}" hint-placeholder-val="{{ false }}">
+<div class="dmh">무엇을 하실 건가요?<small>{{useHint}}</small></div>
+<div class="gd-uses" role="group" aria-label="용도 선택">
+<sc-for list="{{useBtns}}" as="u" hint-placeholder-count="8"><button type="button" class="gd-use" aria-pressed="{{u.on}}" onClick="{{u.pick}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{u.icon}}"/></svg><span>{{u.t}}</span></button></sc-for>
+</div>
+</sc-if>
+<hr class="sep sep-dm">
+
+<header class="top">
+<button class="nav" type="button" aria-label="이전 달" disabled="{{prevDis}}" onClick="{{prevM}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><span>{{prevLbl}}</span></button>
+<div class="ttl"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="5" width="26" height="23" rx="4" stroke="currentColor" stroke-width="2"/><path d="M3 11h26" stroke="currentColor" stroke-width="2"/><path d="M10 2.5v5M22 2.5v5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><g fill="currentColor"><circle cx="9.5" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/><circle cx="22.5" cy="16" r="1.5"/><circle cx="9.5" cy="22" r="1.5"/><circle cx="16" cy="22" r="1.5"/><circle cx="22.5" cy="22" r="1.5"/></g></svg>
+<span class="pick"><select id="selY" aria-label="연도" value="{{selY}}" onChange="{{onYear}}"><sc-for list="{{yearOpts}}" as="o" hint-placeholder-count="20"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span>
+<span class="pick"><select id="selM" aria-label="월" value="{{selM}}" onChange="{{onMonth}}"><sc-for list="{{monthOpts}}" as="o" hint-placeholder-count="12"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></span></div>
+<button class="nav" id="next" type="button" aria-label="다음 달" disabled="{{nextDis}}" onClick="{{nextM}}"><span>{{nextLbl}}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+</header>
+
+<sc-if value="{{isGood}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;padding-bottom:12px;font-size:13px;color:var(--muted)"><span>{{mInfo}}</span><sc-for list="{{mMarks}}" as="k" hint-placeholder-count="1"><mark style="padding:1px 8px">{{k.t}}</mark></sc-for></div>
+</sc-if>
+<div class="wd" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+
+<sc-if value="{{isIlj}}" hint-placeholder-val="{{ true }}">
+<div class="grid">
+<sc-for list="{{ocells}}" as="c" hint-placeholder-count="35">
+<button type="button" class="{{c.cls}}" onClick="{{c.pick}}" disabled="{{c.empty}}" aria-pressed="{{c.on}}" aria-label="{{c.label}}"><span class="in {{c.inCls}}"><span class="l"><span class="top2"><span class="dn">{{c.day}}</span><i class="tm {{c.tmCls}}" aria-hidden="true"></i></span><span class="lu"><span>{{c.lu1}}</span><span>{{c.lu2}}</span><span>{{c.lu3}}</span></span></span><span class="r"><span class="tg">{{c.tgS}}</span><span class="chip {{c.sCls}}">{{c.s}}</span><span class="chip {{c.bCls}}">{{c.b}}</span><span class="tg">{{c.tgB}}</span></span></span></button>
+</sc-for>
+</div>
+<div class="legend">
+<ul class="terms"><sc-for list="{{oterms}}" as="t" hint-placeholder-count="4"><li class="{{t.off}}"><i class="tm {{t.cls}}" aria-hidden="true"></i><b>{{t.name}}</b><time>{{t.time}}</time></li></sc-for></ul>
+<div class="togs">
+<button class="pill sm" type="button" aria-pressed="{{sip}}" onClick="{{togSip}}"><svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>십성<br>표시</span></button>
+<button class="pill sm" type="button" aria-pressed="{{lun}}" onClick="{{togLun}}"><svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>음력<br>표시</span></button>
+</div>
+</div>
+<section class="panel" aria-live="polite">
+<div class="selrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span>선택 날짜</span><span class="dpick"><button class="dbtn" type="button" aria-label="선택 날짜"><mark>{{odate}}</mark></button></span></div>
+<p class="sub"><b>{{os.a}}</b>{{os.b}}<br>{{os.c}}<br>{{os.d}}</p>
+<div class="prow">
+<div class="pillars"><sc-for list="{{opillars}}" as="p" hint-placeholder-count="4"><div class="pg"><span class="lab">{{p.k}}</span><span class="chip big {{p.sCls}}">{{p.s}}</span><span class="chip big {{p.bCls}}">{{p.b}}</span></div></sc-for></div>
+<div class="side">
+<button class="pill" type="button" aria-pressed="{{han}}" onClick="{{togHan}}"><svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>한자 표시</span></button>
+<button class="pill" type="button" onClick="{{goToday}}">오늘 보기</button>
+</div>
+</div>
+<ul class="notes"><sc-for list="{{onotes}}" as="n" hint-placeholder-count="1"><li><b>{{n.t}}</b>{{n.d}}</li></sc-for></ul>
+</section>
+</sc-if>
+
+<sc-if value="{{isGood}}" hint-placeholder-val="{{ false }}">
+<div class="grid">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="35">
+<button type="button" class="gd-day {{c.cls}}" onClick="{{c.pick}}" disabled="{{c.empty}}" aria-label="{{c.label}}"><span class="gd-in"><span class="gd-l"><span class="gd-t2"><span class="gd-dn">{{c.day}}</span><i class="tm {{c.tmCls}}" aria-hidden="true"></i></span><span class="gd-lu {{c.luCls}}"><span>{{c.lu1}}</span><span>{{c.lu2}}</span><span>{{c.lu3}}</span></span></span><span class="gd-r"><span class="gd-gb {{c.gbCls}}">{{c.gb}}</span><span class="gd-mo {{c.moCls}}" aria-hidden="true">{{c.mo}}</span></span></span><span class="gd-nt {{c.ntCls}}">{{c.nt}}</span><span class="{{c.rxCls}}"></span></button>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:20px">
+<div style="display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted)">
+<span style="display:inline-flex;align-items:center;gap:6px"><span class="gd-G" style="width:14px;height:14px;border-radius:4px;border:1px solid var(--line)"></span>길한 날</span>
+<span style="display:inline-flex;align-items:center;gap:6px"><span class="gd-B" style="width:14px;height:14px;border-radius:4px;border:1px solid var(--line)"></span>주의할 날</span>
+<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:4px;border:1px solid var(--line)"></span>평범한 날</span>
+<span>● 신월 · ○ 만월</span>
+<span style="display:inline-flex;align-items:center;gap:6px"><span style="width:18px;border-bottom:2px dotted #8b6fd6"></span>수성 역행</span>
+</div>
+<div style="display:flex;gap:4px 18px;flex-wrap:wrap">
+<button class="gd-sw" type="button" aria-pressed="{{lun}}" onClick="{{togLun}}"><span class="tr" aria-hidden="true"></span>음력</button>
+<button class="gd-sw" type="button" aria-pressed="{{son}}" onClick="{{togSon}}"><span class="tr" aria-hidden="true"></span>손 없는 날</button>
+</div>
+</div>
+<section class="panel" aria-live="polite">
+<div class="selrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span>선택 날짜</span><mark>{{odate}}</mark></div>
+<p class="sub">{{sel.sub}}</p>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:20px">
+<span style="display:inline-flex;align-items:center;min-height:40px;padding:0 20px;border-radius:999px;font-size:17px;font-weight:700;background:{{sel.gBg}};color:{{sel.gFg}}">{{sel.status}}</span>
+<span style="font-size:14px;color:var(--muted);text-align:center">{{sel.reason}}</span>
+</div>
+<div class="gd-u7" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;max-width:520px;margin:24px auto 0">
+<sc-for list="{{sel.tiles}}" as="t" hint-placeholder-count="7"><div class="gd-tile {{t.cls}}"><span>{{t.t}}</span><small>{{t.s}}</small></div></sc-for>
+</div>
+<div style="display:flex;justify-content:center;gap:20px;margin-top:28px">
+<sc-for list="{{pillars}}" as="p" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span class="lab">{{p.k}}</span><span class="chip gd-chip {{p.sCls}}">{{p.s}}</span><span class="chip gd-chip {{p.bCls}}">{{p.b}}</span></div></sc-for>
+</div>
+<ul class="notes"><sc-for list="{{sel.notes}}" as="n" hint-placeholder-count="2"><li><b>{{n.t}}</b> · {{n.d}}</li></sc-for></ul>
+</section>
+<section style="margin-top:40px;padding-top:32px;border-top:1px solid var(--line)">
+<h2 style="font-size:20px;margin:0 0 14px">{{sumTitle}}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+<div class="gd-box"><b>날짜 구분</b><div>길 {{sum.g}}일 · 평범 {{sum.n}}일 · 주의 {{sum.b}}일</div></div>
+<div class="gd-box"><b>태양 별자리</b><div>{{sum.sun}}</div></div>
+<div class="gd-box"><b>달</b><sc-for list="{{sum.moons}}" as="m" hint-placeholder-count="2"><div>{{m.t}}</div></sc-for></div>
+<div class="gd-box"><b>행성 역행 · 일식 · 월식</b><sc-for list="{{sum.sky}}" as="m" hint-placeholder-count="1"><div>{{m.t}}</div></sc-for></div>
+</div>
+</section>
+<section style="margin-top:40px;padding-top:32px;border-top:1px solid var(--line)">
+<h2 style="font-size:20px;margin:0 0 16px">이어지는 날</h2>
+<ul class="gd-ev"><sc-for list="{{upcoming}}" as="u" hint-placeholder-count="6"><li><i class="ic {{u.ic}}" aria-hidden="true"></i><b>{{u.t}}</b><time>{{u.d}}</time></li></sc-for></ul>
+</section>
+</sc-if>
+</main>
+/*BELOW*/
+/*FOOT*/
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3000}}'>
+const DATA = /*DATA*/;
+/*LOGIC*/
+const EL_B = [4,2,0,0,2,1,1,2,3,3,2,4];
+const ICONS = ['M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a2.5 2.5 0 1 0 0-5M18 20c0-2.6-1.2-4.6-3-5.5',
+  'M9 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM15 19a5 5 0 1 0 0-10 5 5 0 0 0 0 10z', 'M4 11l8-6 8 6M6 10v9h12v-9M10 19v-5h4v5', 'M4 9l1.5-5h13L20 9M4 9h16v2a3 3 0 0 1-5.3 1.9A3 3 0 0 1 12 14a3 3 0 0 1-2.7-1.1A3 3 0 0 1 4 11zM5 13v7h14v-7',
+  'M4 8h13l-3-3M20 16H7l3 3', 'M3 13l8-2 4-7 2 1-2 6 5 1 1 2-6 1-3 6-2-1 1-5-7 1z', 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10zM9 11h6M12 8v6'];
+class Component extends DCLogic {
+constructor(...a) { super(...a);
+  const now = new Date(Date.now() + 9 * 3600e3), t = nOf(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const today = t >= 0 && t < N ? t : 0, d = dateOf(today);
+  this.state = { mode: 'ilj', y: d.getUTCFullYear(), m: d.getUTCMonth(), sel: today, today: t, use: -1, lun: true, son: false, menu: false, dm: 3, sip: true, han: false };
+}
+componentDidMount() { this._t = setInterval(() => this.forceUpdate(), 60000); }
+componentWillUnmount() { clearInterval(this._t); }
+renderVals() {
+const S = this.state, y0 = S.y, mo0 = S.m, U = S.use;
+const days = new Date(Date.UTC(y0, mo0 + 1, 0)).getUTCDate(), first = new Date(Date.UTC(y0, mo0, 1)).getUTCDay(), nF = nOf(y0, mo0, 1), nL = nF + days - 1;
+const total = Math.ceil((first + days) / 7) * 7, pad = (x) => String(x).padStart(2, '0');
+const stT = (s) => S.han ? H[s] : Hk[s], brT = (b) => S.han ? B[b] : Bk[b];
+const KO = (i) => Hk[i % 10] + Bk[i % 12] + '(' + H[i % 10] + B[i % 12] + ')';
+const TGN = [['비견','겁재'],['식신','상관'],['편재','정재'],['편관','정관'],['편인','정인']];
+const tgod = (dm, s) => TGN[((s >> 1) - (dm >> 1) + 5) % 5][(s & 1) === (dm & 1) ? 0 : 1];
+const BRM = [9,5,0,1,4,2,3,5,6,7,4,8], ELK = ['목','화','토','금','수'];
+const sn = S.sel, sd = dateOf(sn), odate = sd.getUTCFullYear() + '/' + pad(sd.getUTCMonth() + 1) + '/' + pad(sd.getUTCDate()) + ' ' + W[sd.getUTCDay()];
+// ---------- 일진 달력 (사이트와 같은 규칙·마크업) ----------
+const ocells = [];
+for (let i = 0; i < total; i++) {
+  const d = i - first + 1;
+  if (d < 1 || d > days) { ocells.push({ empty: true, cls: 'cell', pick: () => {}, on: false, inCls: 'hide', label: '', day: '', tmCls: 'hide', lu1: '', lu2: '', lu3: '', tgS: '', tgB: '', s: '', b: '', sCls: '', bCls: '' }); continue; }
+  const n = nF + d - 1, g6 = (DATA.gz0 + n) % 60, s = g6 % 10, b = g6 % 12, lu = LUN[n], tm = TERM[n], wd = (first + d - 1) % 7;
+  ocells.push({ empty: false, pick: () => this.setState({ sel: n }), on: sn === n, inCls: '',
+    cls: 'day c' + wd + (sn === n ? ' sel' : '') + (S.today === n ? ' today' : ''),
+    label: (mo0 + 1) + '월 ' + d + '일 ' + Hk[s] + Bk[b] + '일' + (tm ? ', ' + TERMS[tm[1]] : ''),
+    day: String(d), tmCls: tm ? (tm[1] % 2 ? 'gi' : '') : 'hide', lu1: lu[2] ? '윤' : '음', lu2: String(lu[0]), lu3: String(lu[1]),
+    tgS: tgod(S.dm, s), tgB: tgod(S.dm, BRM[b]), s: stT(s), b: brT(b), sCls: 'e' + (s >> 1), bCls: 'e' + EL_B[b] });
+}
+const tFmt = (t) => { const dd = dateOf(t[0]); return dd.getUTCFullYear() + '/' + pad(dd.getUTCMonth() + 1) + '/' + pad(dd.getUTCDate()) + ' ' + t[2]; };
+const curT = DATA.T.filter((t) => t[0] >= nF && t[0] <= nL), lastI = DATA.T.indexOf(curT[curT.length - 1]);
+const oterms = curT.map((t) => ({ t, off: '' })).concat(DATA.T.slice(lastI + 1, lastI + 3).map((t) => ({ t, off: 'off' })))
+  .map((x) => ({ name: TERMS[x.t[1]], time: tFmt(x.t), off: x.off, cls: (x.t[1] % 2 ? 'gi ' : '') + x.off }));
+const nk = new Date(Date.now() + 9 * 3600e3), hh = nk.getUTCHours(), mi = nk.getUTCMinutes(), mins = hh * 60 + mi;
+const sTm = TERM[sn], before = sTm && sTm[1] % 2 === 0 && mins < (+sTm[2].slice(0, 2)) * 60 + (+sTm[2].slice(3));
+const ne = before ? sn - 1 : sn, dIdx = (DATA.gz0 + sn) % 60;
+const hb = Math.floor((mins - 30 + 60) / 120) % 12, hs = ((dIdx % 10) % 5 * 2 + hb) % 10;
+let hp = 0; while (!(hp % 10 === hs && hp % 12 === hb)) hp++;
+const opillars = [{ k: '시주', i: hp }, { k: '일주', i: dIdx }, { k: '월주', i: MP[ne] }, { k: '연주', i: YP[ne] }].map((p) => ({ k: p.k, s: stT(p.i % 10), b: brT(p.i % 12), sCls: 'e' + ((p.i % 10) >> 1), bCls: 'e' + EL_B[p.i % 12] }));
+const lu0 = LUN[sn];
+const os = { a: KO(dIdx) + '일', b: ' · 음력 ' + (lu0[2] ? '윤' : '') + lu0[0] + '월 ' + lu0[1] + '일', c: '일간 ' + Hk[S.dm] + '(' + H[S.dm] + ') 기준 · 천간 ' + tgod(S.dm, dIdx % 10) + ' · 지지 ' + tgod(S.dm, BRM[dIdx % 12]), d: '현재 ' + pad(hh) + ':' + pad(mi) + ' (한국 시간) 기준 · 시주는 30분 보정' };
+const onotes = [];
+if (sTm) { let dtx = ''; if (sTm[1] % 2 === 0) { dtx = ' · 월주 ' + KO(MP[sn - 1]) + ' → ' + KO(MP[sn]); if (sTm[1] === 2) dtx += ' · 연주 ' + KO(YP[sn - 1]) + ' → ' + KO(YP[sn]); } onotes.push({ t: TERMS[sTm[1]] + ' ' + sTm[2], d: dtx }); }
+// ---------- 좋은 날 달력 ----------
+const gradeOf = (r) => U < 0 ? r.grade : (r.uses[U] === 'g' ? 'G' : r.uses[U] === 'b' ? 'B' : 'N');
+const cells = [], sum = { g: 0, n: 0, b: 0, moons: [], sky: [] }, marks = [];
+for (let i = 0; i < total; i++) {
+  const d = i - first + 1;
+  if (d < 1 || d > days) { cells.push({ empty: true, pick: () => {}, cls: '', label: '', day: '', tmCls: 'hide', luCls: 'hide', lu1: '', lu2: '', lu3: '', gb: '', gbCls: 'hide', mo: '', moCls: 'hide', nt: '', ntCls: '', rxCls: 'hide' }); continue; }
+  const n = nF + d - 1, r = judge(n), g = gradeOf(r), lu = LUN[n], wd = (first + d - 1) % 7, hol = HOL[n], tm = TERM[n], mn = MOON[n], ec = EC[n];
+  if (g === 'G') sum.g++; else if (g === 'B') sum.b++; else sum.n++;
+  let nt = '', ntCls = '';
+  if (hol) { nt = hol; ntCls = 'red'; }
+  else if (r.f.wolpa || r.f.bokdan) { nt = r.f.wolpa ? '월파일' : '복단일'; ntCls = 'red'; }
+  else if (ec) nt = ECL[ec[1]];
+  else nt = [r.f.cheongang ? '천강일' : '', r.f.wolgi ? '월기일' : '', r.f.daegongmang ? '대공망' : '', S.son && lu[1] % 10 % 9 === 0 ? '손 없음' : ''].filter(Boolean)[0] || '';
+  if (mn) sum.moons.push({ t: (mn[1] === 0 ? '● 신월 ' : '○ 만월 ') + fmt(n) + ' ' + mn[3] + ' · ' + SIGN[mn[2]] });
+  if (ec) { sum.sky.push({ t: ECL[ec[1]] + ' ' + fmt(n) + ' ' + ec[2] + (ec[1] === 'LN' && ec[3] < 0.2 ? ' (거의 안 보임)' : '') }); marks.push({ t: ECL[ec[1]] + ' ' + (mo0 + 1) + '/' + d }); }
+  cells.push({ empty: false, pick: () => this.setState({ sel: n }),
+    cls: (g === 'N' ? '' : 'gd-' + g) + (sn === n ? ' gd-sel' : '') + (S.today === n ? ' gd-today' : '') + ((wd === 0 || hol) ? ' gd-sun' : ''),
+    label: (mo0 + 1) + '월 ' + d + '일 ' + gzs(r.g, false) + '일 ' + (g === 'G' ? '길한 날' : g === 'B' ? '주의할 날' : '평범한 날') + (hol ? ', ' + hol : ''),
+    day: String(d), tmCls: tm ? (tm[1] % 2 ? 'gi' : '') : 'hide', luCls: S.lun ? '' : 'hide', lu1: lu[2] ? '윤' : '음', lu2: String(lu[0]), lu3: String(lu[1]),
+    gb: g === 'G' ? '길' : g === 'B' ? '주의' : '', gbCls: g === 'G' ? 'gd-gbG' : g === 'B' ? 'gd-gbB' : 'hide',
+    mo: ec ? (ec[1][0] === 'S' ? '●' : '○') : mn ? (mn[1] === 0 ? '●' : '○') : '', moCls: (ec || mn) ? (ec && ec[1] === 'LN' ? 'faint' : '') : 'hide',
+    nt, ntCls, rxCls: RXME[n] ? 'gd-rx' : 'hide' });
+}
+Object.keys(PLN).forEach((k) => DATA.R[k].forEach((x) => { if (x[1] >= nF && x[0] <= nL) { sum.sky.unshift({ t: PLN[k] + ' 역행 ' + fmt(x[0]) + ' ~ ' + fmt(x[1]) + ' (' + SIGN[x[2]] + (x[2] !== x[3] ? '→' + SIGN[x[3]] : '') + ')' }); if (k === 'me') marks.push({ t: '수성 역행' }); } }));
+if (!sum.sky.length) sum.sky.push({ t: '이달에는 없습니다.' });
+const zq = DATA.T.filter((t) => t[1] % 2 === 1), prevZ = zq.filter((t) => t[0] < nF).pop(), inZ = zq.filter((t) => t[0] >= nF && t[0] <= nL);
+const zSign = (t) => SIGN[(Math.floor((t[1] - 1) / 2) + 10) % 12];
+sum.sun = (prevZ ? zSign(prevZ) : '') + inZ.map((t) => ' → ' + fmt(t[0]) + ' ' + zSign(t)).join('');
+const mid = nF + 14, r = judge(sn), g = gradeOf(r), lu = LUN[sn];
+let reason = '12건제 ' + r.jc + ' · ' + (r.isHd ? '황도 ' : '흑도 ') + HDN[r.hd];
+if (r.f.wolpa || r.f.bokdan) reason += ' · ' + [r.f.wolpa ? '월파일' : '', r.f.bokdan ? '복단일' : ''].filter(Boolean).join('·');
+else if (r.grade === 'G') reason += ' · 강한 흉살 없음';
+else if (r.f.daegongmang) reason += ' · 대공망(중립)';
+else if ((r.f.cheongang || r.f.wolgi) && !r.isHd) reason += ' · 약한 흉살';
+const notes = SALK.filter((k) => r.f[k]).map((k) => ({ t: SAL[k][0] + ((k === 'cheongang' || k === 'wolgi') && r.isHd ? '(황도로 제화)' : ''), d: SAL[k][1] }));
+if (TERM[sn]) notes.push({ t: TERMS[TERM[sn][1]] + ' ' + TERM[sn][2], d: TERM[sn][1] % 2 === 0 ? '이 시각부터 월주가 바뀝니다.' : '중기(태양 별자리가 바뀌는 시각)' });
+if (EC[sn]) notes.push({ t: ECL[EC[sn][1]] + ' ' + EC[sn][2], d: EC[sn][1] === 'LN' ? '반영 식분 ' + EC[sn][3] + (EC[sn][3] < 0.2 ? ', 맨눈으로 거의 안 보임' : '') : '최대식 시각(한국 시간)' });
+else if (MOON[sn]) notes.push({ t: (MOON[sn][1] === 0 ? '신월 ' : '만월 ') + MOON[sn][3], d: SIGN[MOON[sn][2]] });
+Object.keys(PLN).forEach((k) => DATA.R[k].forEach((x) => { if (sn >= x[0] && sn <= x[1]) notes.push({ t: PLN[k] + ' 역행 중', d: fmt(x[0]) + ' ' + x[4] + ' ~ ' + fmt(x[1]) + ' ' + x[5] }); }));
+const GBG = { G: 'var(--ok)', B: 'var(--sun)', N: 'var(--pill)' }, GFG = { G: '#fff', B: '#fff', N: 'var(--fg)' };
+const sel = { sub: KO(r.g) + '일 · 음력 ' + (lu[2] ? '윤' : '') + lu[0] + '월 ' + lu[1] + '일' + (lu[1] % 10 % 9 === 0 ? ' · 손 없는 날' : '') + (HOL[sn] ? ' · ' + HOL[sn] : ''),
+  status: (U >= 0 ? USES[U] + ' ' : '') + (g === 'G' ? '길한 날' : g === 'B' ? '주의할 날' : '평범한 날'), gBg: GBG[g], gFg: GFG[g], reason,
+  tiles: USES.map((u, k) => ({ t: u, s: r.uses[k] === 'g' ? '길' : r.uses[k] === 'b' ? '주의' : '보통', cls: (r.uses[k] === 'g' ? 'gd-tG' : r.uses[k] === 'b' ? 'gd-tB' : 'gd-tN') + (k === U ? ' cur' : '') })), notes };
+const pillars = [{ k: '일주', i: r.g }, { k: '월주', i: MP[sn] }, { k: '연주', i: YP[sn] }].map((p) => ({ k: p.k, s: stT(p.i % 10), b: brT(p.i % 12), sCls: 'e' + ((p.i % 10) >> 1), bCls: 'e' + EL_B[p.i % 12] }));
+const ev = [];
+for (let n = sn; n < sn + 400 && ev.length < 6; n++) {
+  if (HOL[n] && !(n > sn && HOL[n - 1] === HOL[n])) ev.push({ n, t: HOL[n], ic: 'icH' });
+  if (TERM[n]) ev.push({ n, t: TERMS[TERM[n][1]], ic: 'tm ' + (TERM[n][1] % 2 ? 'gi' : ''), x: TERM[n][2] });
+  if (EC[n]) ev.push({ n, t: ECL[EC[n][1]], ic: 'icE', x: EC[n][2] });
+  else if (MOON[n]) ev.push({ n, t: (MOON[n][1] === 0 ? '신월 · ' : '만월 · ') + SIGN[MOON[n][2]], ic: MOON[n][1] === 0 ? 'icM' : 'icF', x: MOON[n][3] });
+  Object.keys(PLN).forEach((k) => DATA.R[k].forEach((x) => { if (x[0] === n) ev.push({ n, t: PLN[k] + ' 역행 시작', ic: 'icR', x: x[4] }); if (x[1] === n) ev.push({ n, t: PLN[k] + ' 순행 전환', ic: 'icR', x: x[5] }); }));
+}
+const upcoming = ev.slice(0, 6).map((e) => ({ t: e.t, ic: e.ic, d: dateOf(e.n).getUTCFullYear() + '. ' + fmt(e.n) + (e.x ? ' ' + e.x : '') }));
+const setYM = (y, m) => { if (y < 2026 || y > 2045) return; this.setState({ y, m, sel: S.today >= nOf(y, m, 1) && S.today < nOf(y, m + 1, 1) ? S.today : Math.min(nOf(y, m, dateOf(sn).getUTCDate()), nOf(y, m + 1, 0)) }); };
+const pm = mo0 === 0 ? 12 : mo0, nm = mo0 === 11 ? 1 : mo0 + 2;
+return { isIlj: S.mode === 'ilj', isGood: S.mode === 'good', toIlj: () => this.setState({ mode: 'ilj' }), toGood: () => this.setState({ mode: 'good' }),
+  appCls: (S.lun ? '' : 'nolunar') + (S.sip ? '' : ' nosip'), odate, ocells, oterms, opillars, os, onotes,
+  dmName: Hk[S.dm] + '(' + H[S.dm] + ') ' + (S.dm & 1 ? '음' : '양') + ELK[S.dm >> 1] + ' 기준으로 십성 표시',
+  dms: H.split('').map((h, i) => ({ t: S.han ? h : Hk[i], cls: 'e' + (i >> 1), on: S.dm === i, label: Hk[i] + ' ' + h, pick: () => this.setState({ dm: i }) })),
+  cells, sel, pillars, sum, upcoming, sumTitle: (mo0 + 1) + '월 요약' + (U >= 0 ? ' · ' + USES[U] + ' 기준' : ''),
+  mInfo: KO(MP[mid]) + '월 · ' + KO(YP[mid]) + '년 · 길 ' + sum.g + ' · 주의 ' + sum.b, mMarks: marks.slice(0, 3),
+  useHint: U < 0 ? '하루 전체 기준으로 길한 날과 주의할 날을 보여 줍니다' : USES[U] + '에 좋은 날은 초록, 피하면 좋은 날은 분홍으로 표시합니다',
+  useBtns: ['전체'].concat(USES).map((t, k) => ({ t, icon: ICONS[k], on: U === k - 1, pick: () => this.setState({ use: k - 1 }) })),
+  selY: String(y0), selM: String(mo0), prevLbl: pm + '월', nextLbl: nm + '월',
+  yearOpts: Array.from({ length: 20 }, (_, i) => ({ v: String(2026 + i), t: (2026 + i) + '년' })), monthOpts: Array.from({ length: 12 }, (_, i) => ({ v: String(i), t: (i + 1) + '월' })),
+  onYear: (e) => setYM(+e.target.value, mo0), onMonth: (e) => setYM(y0, +e.target.value),
+  prevDis: y0 === 2026 && mo0 === 0, nextDis: y0 === 2045 && mo0 === 11,
+  prevM: () => mo0 === 0 ? setYM(y0 - 1, 11) : setYM(y0, mo0 - 1), nextM: () => mo0 === 11 ? setYM(y0 + 1, 0) : setYM(y0, mo0 + 1),
+  goToday: () => { const t = S.today; if (t >= 0 && t < N) { const d = dateOf(t); this.setState({ y: d.getUTCFullYear(), m: d.getUTCMonth(), sel: t }); } },
+  lun: S.lun, son: S.son, sip: S.sip, han: S.han,
+  togLun: () => this.setState({ lun: !S.lun }), togSon: () => this.setState({ son: !S.son }), togSip: () => this.setState({ sip: !S.sip }), togHan: () => this.setState({ han: !S.han }),
+  menu: S.menu, menuCls: S.menu ? 'open' : '', togMenu: () => this.setState({ menu: !S.menu }) };
+}
+}
+</script>
+</body>
+</html>
