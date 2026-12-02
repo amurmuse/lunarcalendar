@@ -68,4 +68,32 @@ has(2026, "한식", "2026-04-06"); has(2023, "한식", "2023-04-06"); has(2025, 
 eq(pn(C.hourPillar(0, 0)), "갑자"); eq(pn(C.hourPillar(0, 2)), "을축"); eq(pn(C.hourPillar(3, 23)), "신해"); eq(pn(C.hourPillar(3, 23, 29)), "신해"); eq(pn(C.hourPillar(3, 23, 30)), "경자");
 eq(pn(C.hourPillar(0, 1, 29)), "갑자"); eq(pn(C.hourPillar(0, 1, 30)), "을축");
 eq(pn(C.hourPillar(4, 12)), "무오"); eq(pn(C.hourPillar(5, 10)), "기사"); eq(pn(C.hourPillar(9, 22)), "계해");
+
+// 좋은 날 달력 (good.js + good-days.json, 인수인계 검증 기준값)
+const G = new Function(src("good.js") + "return makeGood;")()(JSON.parse(src("good-days.json")));
+const gn = (y, m, d) => G.nOf(y, m - 1, d);
+const monthDays = (y, m, grade) => { const out = []; for (let d = 1; d <= new Date(Date.UTC(y, m, 0)).getUTCDate(); d++) if (G.judge(gn(y, m, d)).grade === grade) out.push(d); return out.join(","); };
+eq(monthDays(2027, 1, "G"), "8,11,12,18,26", "2027-01 길");
+eq(monthDays(2027, 1, "B"), "3,4,13,16,20,28,29", "2027-01 주의");
+for (const [d, gz, jc, hd, grade, uses] of [[7, "丙戌", "收", "청룡", "N", "g--bg-b"], [8, "丁亥", "開", "명당", "G", "ggggggg"], [13, "壬辰", "平", "백호", "B", "-bbbb-b"], [30, "己酉", "成", "구진", "N", "gbggggg"]]) {
+  const r = G.judge(gn(2027, 1, d));
+  eq(G.gzs(r.g, true), gz, "일진 1/" + d); eq(r.jc, jc, "12건제 1/" + d); eq(G.HDN[r.hd], hd, "황흑도 1/" + d); eq(r.grade, grade, "등급 1/" + d); eq(r.uses, uses, "용도 1/" + d);
+}
+eq(G.judge(gn(2027, 1, 7)).f.cheongang, true); eq(G.judge(gn(2027, 1, 13)).f.bokdan, true); eq(G.judge(gn(2027, 1, 13)).f.daegongmang, true); eq(G.judge(gn(2027, 1, 30)).f.wolgi, true);
+const dist = y => { const c = { G: 0, N: 0, B: 0 }; for (let k = gn(y, 1, 1); k <= gn(y, 12, 31); k++) c[G.judge(k).grade]++; return "G" + c.G + "/N" + c.N + "/B" + c.B; };
+eq(dist(2026), "G77/N218/B70"); eq(dist(2027), "G66/N217/B82"); eq(dist(2045), "G67/N216/B82");
+const all = { G: 0, N: 0, B: 0 }; for (let k = 0; k < G.N; k++) all[G.judge(k).grade]++;
+eq([all.G, all.N, all.B].map(v => (v / G.N * 100).toFixed(1)).join("/"), "19.5/59.1/21.4", "20년 분포");
+const iso = k => G.dateOf(k).toISOString().slice(0, 10);
+eq(G.DATA.H.filter(h => iso(h[0]).startsWith("2026")).map(h => iso(h[0]).slice(5)).join(" "),
+  "01-01 02-16 02-17 02-18 03-01 03-02 05-01 05-05 05-24 05-25 06-03 06-06 07-17 08-15 08-17 09-24 09-25 09-26 10-03 10-05 10-09 12-25", "2026 공휴일 22일");
+eq(G.DATA.E.filter(e => iso(e[0]).startsWith("2027")).map(e => iso(e[0]).slice(5) + " " + e[2] + " " + G.ECL[e[1]] + (e[3] != null ? " " + e[3] : "")).join(" | "),
+  "02-07 01:00 금환일식 | 02-21 08:13 반영월식 0.9258 | 07-19 01:03 반영월식 0.0014 | 08-02 19:07 개기일식 | 08-17 16:14 반영월식 0.5457", "2027 일식·월식");  // 데이터는 분 반올림(인수인계 표는 버림이라 1분 이른 값)
+const rx = k => G.DATA.R[k].filter(x => iso(x[0]).startsWith("2027")).map(x => iso(x[0]).slice(5) + " " + x[4] + "~" + iso(x[1]).slice(5) + " " + x[5]).join(" | ");
+eq(rx("me"), "02-10 02:36~03-03 21:32 | 06-11 03:15~07-05 04:39 | 10-07 23:37~10-28 23:11", "2027 수성 역행");  // 10-28은 데이터 반올림 23:11(인수인계 표 23:10)
+eq(rx("ma"), "01-10 21:59~04-01 23:08", "2027 화성 역행"); eq(rx("ve"), "", "2027 금성 역행 없음");
+const moon = (y, m, d) => { const x = G.MOON[gn(y, m, d)]; return x && (x[1] ? "만월 " : "신월 ") + x[3] + " " + G.SIGN[x[2]]; };
+eq(moon(2027, 1, 8), "신월 05:24 염소자리"); eq(moon(2027, 1, 22), "만월 21:17 사자자리");
+// 일진·절기는 사이트 core.js와 같아야 함 (표본)
+for (const k of [0, 1000, 4000, G.N - 1]) { const d = G.dateOf(k); eq((G.DATA.gz0 + k) % 60, C.dayPillar(C.dayNum(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate())), "일진 core.js " + iso(k)); }
 console.log("통과", n, "건");
