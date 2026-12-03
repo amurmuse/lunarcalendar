@@ -175,7 +175,9 @@ button.day.sel { background: var(--sel); }
 .gd-rx { position: absolute; left: 0; right: 0; bottom: 2px; border-bottom: 2px dotted #8b6fd6; }
 .gd-legend { display: flex; align-items: flex-start; gap: 12px 28px; margin-top: 24px; }
 .gd-keys { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
-.gd-keys > li { display: flex; align-items: center; gap: 6px; min-height: 18px; }
+.gd-keys > li { display: flex; align-items: center; gap: 6px; min-height: 18px; white-space: nowrap; }
+.gd-keys > li.on .t { color: var(--fg); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }   /* 선택한 날에 해당하는 항목 */
+@media (max-width: 520px) { .gd-legend { column-gap: 16px; } }
 .gd-sw-box { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line); }
 .gd-sw-rx { width: 18px; border-bottom: 2px dotted #8b6fd6; }
 .gd-legend .pill { margin-left: auto; }
@@ -295,8 +297,9 @@ button.day.sel { background: var(--sel); }
     <div class="wd" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
     <div class="grid" id="gGrid"></div>
     <div class="gd-legend">
-      <ul class="gd-keys"><li><span class="gd-sw-box gd-G"></span>길한 날</li><li><span class="gd-sw-box gd-B"></span>주의할 날</li><li><span class="gd-sw-box"></span>평범한 날</li></ul>
-      <ul class="gd-keys"><li>● 신월</li><li>○ 만월</li><li><span class="gd-sw-rx"></span>수성 역행</li></ul>
+      <ul class="gd-keys"><li data-k="G"><span class="gd-sw-box gd-G"></span><span class="t">길한 날</span></li><li data-k="B"><span class="gd-sw-box gd-B"></span><span class="t">주의할 날</span></li><li data-k="N"><span class="gd-sw-box"></span><span class="t">평범한 날</span></li></ul>
+      <ul class="gd-keys"><li data-k="new">●<span class="t">신월</span></li><li data-k="full">○<span class="t">만월</span></li><li data-k="rx"><span class="gd-sw-rx"></span><span class="t">수성 역행</span></li></ul>
+      <ul class="gd-keys"><li data-k="son"><span class="t">손없는날</span></li></ul>
       <button class="pill sm" id="gLun" type="button" aria-pressed="true">
         <svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>
         <span>음력<br>표시</span>
@@ -562,7 +565,7 @@ button.day.sel { background: var(--sel); }
 
 </script>
 <script src="/lunarcalendar/good.js?v=771dedda"></script>
-<script src="/lunarcalendar/good-ui.js?v=f398ba09"></script>
+<script src="/lunarcalendar/good-ui.js?v=2c35f665"></script>
 <script src="/lunarcalendar/pinch.js?v=5db05824"></script>
 <script src="/lunarcalendar/picker.js?v=ffae02ca"></script>
 </body>

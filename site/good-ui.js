@@ -76,6 +76,10 @@
 
     // 선택 날짜
     const r = judge(sn), g = gradeOf(r), lu = LUN[sn], sd = dateOf(sn);
+    // 달력 아래 범례: 선택한 날에 해당하는 항목만 굵게·밑줄
+    const ecS = EC[sn], mnS = MOON[sn], phase = ecS ? (ecS[1][0] === "S" ? 0 : 1) : mnS ? mnS[1] : -1;
+    const keyOn = { G: g === "G", B: g === "B", N: g === "N", new: phase === 0, full: phase === 1, rx: !!RXME[sn], son: lu[1] % 10 % 9 === 0 };
+    document.querySelectorAll("#good .gd-keys li[data-k]").forEach((li) => li.classList.toggle("on", !!keyOn[li.dataset.k]));
     let reason = "12건제 " + r.jc + " · " + (r.isHd ? "황도 " : "흑도 ") + HDN[r.hd];
     if (r.f.wolpa || r.f.bokdan) reason += " · " + [r.f.wolpa ? "월파일" : "", r.f.bokdan ? "복단일" : ""].filter(Boolean).join("·");
     else if (r.grade === "G") reason += " · 강한 흉살 없음";
