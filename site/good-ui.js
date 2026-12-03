@@ -50,11 +50,8 @@
       if (d < 1 || d > days) { cells.push('<span class="cell" aria-hidden="true"></span>'); continue; }
       const n = nF + d - 1, r = judge(n), g = gradeOf(r), lu = LUN[n], wd = (first + d - 1) % 7, hol = HOL[n], tm = TERM[n], mn = MOON[n], ec = EC[n];
       if (g === "G") sum.g++; else if (g === "B") sum.b++; else sum.n++;
-      let nt = "", red = false;
-      if (hol) { nt = hol; red = true; }
-      else if (r.f.wolpa || r.f.bokdan) { nt = r.f.wolpa ? "월파일" : "복단일"; red = true; }
-      else if (ec) nt = ECL[ec[1]];
-      else nt = [r.f.cheongang ? "천강일" : "", r.f.wolgi ? "월기일" : "", r.f.daegongmang ? "대공망" : "", S.son && lu[1] % 10 % 9 === 0 ? "손 없음" : ""].filter(Boolean)[0] || "";
+      // 칸 문구는 공휴일만 (신살·일식·손 없음은 아래 패널). 좁은 칸에서 낱말 단위로 줄바꿈되게 띄어 씀
+      const nt = hol ? hol.replace("부처님오신날", "부처님 오신날").replace("대체공휴일", "대체 공휴일").replace("지방선거", "지방 선거").replace("·", "· ") : "";
       if (mn) sum.moons.push((mn[1] === 0 ? "● 신월 " : "○ 만월 ") + fmt(n) + " " + mn[3] + " · " + SIGN[mn[2]]);
       if (ec) { sum.sky.push(ECL[ec[1]] + " " + fmt(n) + " " + ec[2] + (ec[1] === "LN" && ec[3] < 0.2 ? " (거의 안 보임)" : "")); marks.push(ECL[ec[1]] + " " + (mo0 + 1) + "/" + d); }
       const mo = ec ? (ec[1][0] === "S" ? "●" : "○") : mn ? (mn[1] === 0 ? "●" : "○") : "";
@@ -65,7 +62,7 @@
         (S.lun ? '<span class="gd-lu"><span>' + (lu[2] ? "윤" : "음") + "</span><span>" + lu[0] + "</span><span>" + lu[1] + "</span></span>" : "") + "</span>" +
         '<span class="gd-r">' + (g === "N" ? "" : '<span class="gd-gb gd-gb' + g + '">' + (g === "G" ? "길" : "주의") + "</span>") +
         (mo ? '<span class="gd-mo' + (ec && ec[1] === "LN" ? " faint" : "") + '" aria-hidden="true">' + mo + "</span>" : "") + "</span></span>" +
-        (nt ? '<span class="gd-nt' + (red ? " red" : "") + '">' + esc(nt) + "</span>" : "") + (RXME[n] ? '<span class="gd-rx"></span>' : "") + "</button>");
+        (nt ? '<span class="gd-nt">' + esc(nt) + "</span>" : "") + (RXME[n] ? '<span class="gd-rx"></span>' : "") + "</button>");
     }
     $("gGrid").innerHTML = cells.join("");
     Object.keys(PLN).forEach((k) => DATA.R[k].forEach((x) => { if (x[1] >= nF && x[0] <= nL) { sum.sky.unshift(PLN[k] + " 역행 " + fmt(x[0]) + " ~ " + fmt(x[1]) + " (" + SIGN[x[2]] + (x[2] !== x[3] ? "→" + SIGN[x[3]] : "") + ")"); if (k === "me") marks.push("수성 역행"); } }));

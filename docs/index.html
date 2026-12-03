@@ -128,7 +128,7 @@ button.day.sel { background: var(--sel); }
 .gd-B { background: color-mix(in srgb, var(--sun) 11%, var(--bg)); }
 .gd-day.gd-sel { box-shadow: inset 0 0 0 2px var(--fg); }
 .gd-day:focus-visible { outline-offset: -2px; }
-.gd-in { display: flex; justify-content: space-between; height: 100%; padding: 6cqw 5cqw 28cqw 6cqw; }   /* 아래 28cqw는 신살·공휴일 줄 자리 */
+.gd-in { display: flex; justify-content: space-between; height: 100%; padding: 6cqw 5cqw 5cqw 6cqw; }
 .gd-l, .gd-r { display: flex; flex-direction: column; min-width: 0; }
 .gd-l { justify-content: space-between; align-items: flex-start; }
 .gd-t2 { display: flex; flex-direction: column; gap: 4cqw; align-items: flex-start; }
@@ -143,8 +143,8 @@ button.day.sel { background: var(--sel); }
 .gd-gbB { background: var(--sun); }
 .gd-mo { font-size: max(9px, 17cqw); line-height: 1; }
 .gd-mo.faint { color: var(--muted); }
-.gd-nt { position: absolute; left: 6cqw; right: 4cqw; bottom: 9cqw; font-size: max(8px, 14.5cqw); line-height: 1.15; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gd-nt.red { color: var(--sun); font-weight: 700; }
+.gd-nt { position: absolute; left: 30cqw; right: 5cqw; bottom: 8cqw; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; word-break: keep-all; font-size: max(8px, 14.5cqw); line-height: 1.15; text-align: right; color: var(--sun); font-weight: 700; }   /* 공휴일만, 우측 하단 (왼쪽은 세로 음력 자리) */
+.gd-sw[hidden] { display: none; }
 .gd-rx { position: absolute; left: 0; right: 0; bottom: 2px; border-bottom: 2px dotted #8b6fd6; }
 .gd-legend { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 24px; }
 .gd-keys { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--muted); }
@@ -271,7 +271,7 @@ button.day.sel { background: var(--sel); }
     <div class="grid" id="gGrid"></div>
     <div class="gd-legend">
       <div class="gd-keys"><span><span class="gd-sw-box gd-G"></span>길한 날</span><span><span class="gd-sw-box gd-B"></span>주의할 날</span><span><span class="gd-sw-box"></span>평범한 날</span><span>● 신월 · ○ 만월</span><span><span class="gd-sw-rx"></span>수성 역행</span></div>
-      <div class="gd-sws"><button class="gd-sw" id="gLun" type="button" aria-pressed="true"><span class="tr" aria-hidden="true"></span>음력</button><button class="gd-sw" id="gSon" type="button" aria-pressed="false"><span class="tr" aria-hidden="true"></span>손 없는 날</button></div>
+      <div class="gd-sws"><button class="gd-sw" id="gLun" type="button" aria-pressed="true"><span class="tr" aria-hidden="true"></span>음력</button><button class="gd-sw" id="gSon" type="button" hidden aria-pressed="false"><span class="tr" aria-hidden="true"></span>손 없는 날</button></div>
     </div>
     <section class="panel" id="gPanel" aria-live="polite"></section>
     <section class="gd-sec" id="gSum"></section>
@@ -533,6 +533,6 @@ button.day.sel { background: var(--sel); }
 
 </script>
 <script src="/lunarcalendar/good.js?v=771dedda"></script>
-<script src="/lunarcalendar/good-ui.js?v=226098a5"></script>
+<script src="/lunarcalendar/good-ui.js?v=143c221b"></script>
 </body>
 </html>
