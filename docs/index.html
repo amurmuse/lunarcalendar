@@ -104,10 +104,13 @@ button.day.sel { background: var(--sel); }
 
 /* ===== 좋은 날 달력 (일진 달력 스타일은 위 그대로, 아래는 추가분만) ===== */
 .mode { display: flex; justify-content: center; align-items: center; margin: 0 0 28px; }
-.mode button { border: 0; background: transparent; padding: 8px 18px; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 500; color: var(--muted); cursor: pointer; transition: background-color .18s, color .18s; }
-.mode button:hover { background: var(--pill); }
-.mode button:active { background: color-mix(in srgb, var(--fg) 12%, transparent); }
-.mode button[aria-pressed="true"] { color: var(--fg); font-weight: 700; }
+.mode button { position: relative; border: 0; background: transparent; padding: 8px 18px; font: inherit; font-size: 16px; font-weight: 500; color: var(--muted); cursor: pointer; transition: color .18s; -webkit-tap-highlight-color: transparent; }
+.mode button:hover { color: var(--fg); }
+.mode button[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+/* 선택 표시: 글자 아래 밑줄이 가운데에서 버튼 너비만큼 퍼짐 (바탕 채우기 없음) */
+.mode button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; background: var(--accent); transform: scaleX(0); transition: transform .28s ease-out; }
+.mode button[aria-pressed="true"]::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .mode button::after { transition: none; } }
 .mode i { width: 1px; height: 16px; background: var(--line); margin: 0 4px; }
 .app.good > :not(.mode):not(#good) { display: none; }
 #gSelY { font-size: 14px; color: var(--muted); }
