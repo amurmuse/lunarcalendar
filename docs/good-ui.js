@@ -168,7 +168,7 @@
     if (!app.classList.contains("good")) return;
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.stopImmediatePropagation();
-    if (e.target.closest && e.target.closest("select")) return;
+    if (e.target.closest && e.target.closest("select, .ymp")) return;
     step(e.key === "ArrowLeft" ? -1 : 1);
   }, true);
   let tx = 0, ty = 0;
