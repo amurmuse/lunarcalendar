@@ -109,8 +109,9 @@ button.day.sel { background: var(--sel); }
 .mode button[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
 /* 선택 표시: 글자 아래 밑줄이 가운데에서 버튼 너비만큼 퍼짐 (바탕 채우기 없음) */
 .mode button::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; background: var(--accent); transform: scaleX(0); transition: transform .28s ease-out; }
-.mode button[aria-pressed="true"]::after { transform: scaleX(1); }
-@media (prefers-reduced-motion: reduce) { .mode button::after { transition: none; } }
+.mode button[aria-pressed="true"]::after { transform: scaleX(1); animation: modeLine .6s ease-out .15s backwards; }   /* 첫 진입·새로고침에도 퍼지는 모습이 보이게 */
+@keyframes modeLine { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .mode button::after { transition: none; animation: none; } }
 .mode i { width: 1px; height: 16px; background: var(--line); margin: 0 4px; }
 .app.good > :not(.mode):not(#good) { display: none; }
 #gSelY { font-size: 14px; color: var(--muted); }
