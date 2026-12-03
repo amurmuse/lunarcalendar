@@ -15,7 +15,7 @@
   --menu-on: #fff3b0;
   --wood: #6c9a3b;   --on-wood: #ffffff;
   --fire: #e25b4b;   --on-fire: #ffffff;
-  --earth: #f4b823;  --on-earth: #ffffff;
+  --earth: #f4b823;  --on-earth: #3a2c08;  /* 노랑 바탕에 흰 글씨는 안 보여 짙은 갈색 (다크 모드 공통) */
   --metal: #e4eaed;  --on-metal: #33424b;
   --water: #333f46;  --on-water: #ffffff;
   --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
