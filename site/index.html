@@ -111,7 +111,7 @@ button.day.sel { background: var(--sel); }
 .sep { margin: 0; border: 0; border-top: 1px solid var(--line); }
 .sep-top { margin-top: 16px; }   /* main 아래 16px + .below 위 8px 와 합쳐 40px */
 .sep-bottom { margin-bottom: 40px; }
-.sep-dm { margin: 32px 0; }
+.sep-dm { margin: 48px 0 40px; }
 /* 일진 칩 묶음 높이를 좋은 날 용도 버튼 묶음과 같게 해서 두 달력의 구분선 높이를 맞춤 (칩 크기는 그대로) */
 #app > .dml { padding-block: 11px; }
 @media (max-width: 520px) { #app > .dml { row-gap: 20px; padding-block: 12px; } }
@@ -141,10 +141,10 @@ button.day.sel { background: var(--sel); }
 #gSelM { font-size: 26px; font-weight: 700; }
 #gNext { justify-self: end; }
 .gd-uses { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; max-width: 520px; margin: 0 auto; }   /* 일진 칩 줄과 같은 폭·간격 */
-.gd-use { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 2px 8px; border: 0; border-radius: 11px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: box-shadow .18s, color .18s; }
+.gd-use { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 9px 2px 8px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: box-shadow .18s, color .18s; }
 .gd-use svg { width: 22px; height: 22px; }
-.gd-use:hover { box-shadow: inset 0 0 0 1px var(--muted); color: var(--fg); }
-.gd-use[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--fg); color: var(--fg); font-weight: 700; }   /* 선택: 바탕색 없이 검은 실선 */
+.gd-use:hover { color: var(--fg); }
+.gd-use[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--line); color: var(--fg); font-weight: 700; }   /* 평소 무테, 선택했을 때만 연한 1px 선 */
 .gd-use[aria-pressed="true"] svg { color: var(--accent); }
 .gd-minfo { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; padding-bottom: 12px; font-size: 13px; color: var(--muted); }
 .gd-minfo mark { padding: 1px 8px; }
