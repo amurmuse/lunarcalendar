@@ -9,7 +9,7 @@
   const pad = (x) => String(x).padStart(2, "0");
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   let G = null, loading = null;
-  const S = { y: 0, m: 0, sel: 0, today: -1, use: -1, lun: true, son: false, clamped: false };
+  const S = { y: 0, m: 0, sel: 0, today: -1, use: -1, lun: true, clamped: false };
 
   const hanja = () => { try { return !!JSON.parse(localStorage.getItem("ilJinCalendar") || "{}").hanja; } catch (e) { return false; } };
   const kstToday = () => { const k = new Date(Date.now() + 9 * 3600e3); return G.nOf(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()); };
@@ -50,8 +50,9 @@
       if (d < 1 || d > days) { cells.push('<span class="cell" aria-hidden="true"></span>'); continue; }
       const n = nF + d - 1, r = judge(n), g = gradeOf(r), lu = LUN[n], wd = (first + d - 1) % 7, hol = HOL[n], tm = TERM[n], mn = MOON[n], ec = EC[n];
       if (g === "G") sum.g++; else if (g === "B") sum.b++; else sum.n++;
-      // 칸 문구는 공휴일만 (신살·일식·손 없음은 아래 패널). 좁은 칸에서 낱말 단위로 줄바꿈되게 띄어 씀
-      const nt = hol ? hol.replace("부처님오신날", "부처님 오신날").replace("대체공휴일", "대체 공휴일").replace("지방선거", "지방 선거").replace("·", "· ") : "";
+      // 칸 우측 하단: 손 없는 날(윗줄) + 공휴일. 신살·일식은 아래 패널. 공휴일은 좁은 칸에서 낱말 단위로 줄바꿈되게 띄어 씀
+      const son = lu[1] % 10 % 9 === 0;  // 음력 9·10·19·20·29·30일
+      const ht = hol ? hol.replace("부처님오신날", "부처님 오신날").replace("대체공휴일", "대체 공휴일").replace("지방선거", "지방 선거").replace("·", "· ") : "";
       if (mn) sum.moons.push((mn[1] === 0 ? "● 신월 " : "○ 만월 ") + fmt(n) + " " + mn[3] + " · " + SIGN[mn[2]]);
       if (ec) { sum.sky.push(ECL[ec[1]] + " " + fmt(n) + " " + ec[2] + (ec[1] === "LN" && ec[3] < 0.2 ? " (거의 안 보임)" : "")); marks.push(ECL[ec[1]] + " " + (mo0 + 1) + "/" + d); }
       const mo = ec ? (ec[1][0] === "S" ? "●" : "○") : mn ? (mn[1] === 0 ? "●" : "○") : "";
@@ -62,7 +63,7 @@
         (S.lun ? '<span class="gd-lu"><span>' + (lu[2] ? "윤" : "음") + "</span><span>" + lu[0] + "</span><span>" + lu[1] + "</span></span>" : "") + "</span>" +
         '<span class="gd-r">' + (g === "N" ? "" : '<span class="gd-gb gd-gb' + g + '">' + (g === "G" ? "길" : "주의") + "</span>") +
         (mo ? '<span class="gd-mo' + (ec && ec[1] === "LN" ? " faint" : "") + '" aria-hidden="true">' + mo + "</span>" : "") + "</span></span>" +
-        (nt ? '<span class="gd-nt">' + esc(nt) + "</span>" : "") + (RXME[n] ? '<span class="gd-rx"></span>' : "") + "</button>");
+        ((son || ht) ? '<span class="gd-nt">' + (son ? '<span class="gd-son">손없는날</span>' : "") + (ht ? '<span class="gd-hol">' + esc(ht) + "</span>" : "") + "</span>" : "") + (RXME[n] ? '<span class="gd-rx"></span>' : "") + "</button>");
     }
     $("gGrid").innerHTML = cells.join("");
     Object.keys(PLN).forEach((k) => DATA.R[k].forEach((x) => { if (x[1] >= nF && x[0] <= nL) { sum.sky.unshift(PLN[k] + " 역행 " + fmt(x[0]) + " ~ " + fmt(x[1]) + " (" + SIGN[x[2]] + (x[2] !== x[3] ? "→" + SIGN[x[3]] : "") + ")"); if (k === "me") marks.push("수성 역행"); } }));
@@ -119,7 +120,7 @@
     $("gUp").innerHTML = '<h2>이어지는 날</h2><ul class="gd-ev">' + ev.slice(0, 6).map((e) =>
       '<li><i class="ic ' + e.ic + '" aria-hidden="true"></i><b>' + esc(e.t) + "</b><time>" + dateOf(e.n).getUTCFullYear() + ". " + fmt(e.n) + (e.x ? " " + e.x : "") + "</time></li>").join("") + "</ul>";
 
-    $("gLun").setAttribute("aria-pressed", String(S.lun)); $("gSon").setAttribute("aria-pressed", String(S.son));
+    $("gLun").setAttribute("aria-pressed", String(S.lun));
   }
 
   // 처음 열 때: 일진 달력에서 보던 날짜(범위 밖이면 오늘 → 가장 가까운 끝)로 시작
@@ -162,7 +163,6 @@
   $("gSelY").addEventListener("change", (e) => setYM(+e.target.value, S.m, G.dateOf(S.sel).getUTCDate()));
   $("gSelM").addEventListener("change", (e) => setYM(S.y, +e.target.value, G.dateOf(S.sel).getUTCDate()));
   $("gLun").addEventListener("click", () => { S.lun = !S.lun; render(); });
-  $("gSon").addEventListener("click", () => { S.son = !S.son; render(); });
   // 좋은 날 모드에서는 ←→ 가 숨은 일진 달력을 넘기지 않게 먼저 받는다
   window.addEventListener("keydown", (e) => {
     if (!app.classList.contains("good")) return;
