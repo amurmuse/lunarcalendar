@@ -106,7 +106,7 @@ button.day.sel { background: var(--sel); }
 .dml { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px; max-width: 520px; margin: 0 auto 20px; }
 .dmb { aspect-ratio: 1; min-width: 0; border: 0; border-radius: 11px; font-size: 18px; font-weight: 700; cursor: pointer; padding: 0; }
 .dmb[aria-pressed="true"] { outline: 2px solid var(--fg); outline-offset: 2px; }
-@media (max-width: 520px) { .dml { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 280px; } .dmb { font-size: 20px; } }
+@media (max-width: 520px) { .dml { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: auto auto; grid-auto-flow: column; max-width: 280px; } .dmb { font-size: 20px; } }   /* 두 줄일 때 세로로 채움: 윗줄 갑병무경임(양간), 아랫줄 을정기신계(음간) */
 
 .sep { margin: 0; border: 0; border-top: 1px solid var(--line); }
 .sep-top { margin-top: 16px; }   /* main 아래 16px + .below 위 8px 와 합쳐 40px */
