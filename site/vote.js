@@ -12,8 +12,11 @@
   const Q = [
     { id: 916383533, t: "일진록을 얼마나 자주 보시나요?", a: ["거의 매일", "일주일에 한두 번", "가끔 생각날 때", "오늘 처음 왔어요"] },
     { id: 1426231782, t: "일진록이 앱으로 나오면 쓰시겠어요?", a: ["꼭 써볼거예요", "웹사이트로 충분해요", "관심없어요"] },
-    { id: 1352948394, t: "가장 필요한 기능 하나를 골라 주세요. <span class=\"name\">(앱 사용 시)</span>", a: ["매일 아침 일진 알림", "좋은 날 미리 알림", "홈 화면에서 바로 보기", "홈 화면(잠금화면)에 주간 바로보기 만들기", "내 사주 저장", "날짜별 메모·일정", "지금도 충분해요"] },
+    { id: 1352948394, t: "가장 필요한 기능 하나를 골라 주세요. <span class=\"name\">(앱 사용 시)</span>", a: ["매일 아침 일진 알림", "좋은 날 미리 알림", "홈 화면(잠금화면)에 주간 위젯 만들기", "내 사주 저장", "날짜별 메모·일정", "지금도 충분해요"] },
   ];
+
+  // 설문지에는 예전 이름으로 남아 있어, 보낼 때만 그 이름으로 바꾼다(설문지에 없는 보기는 응답째 거절됨)
+  const SENT = { "홈 화면(잠금화면)에 주간 위젯 만들기": "홈 화면(잠금화면)에 주간 바로보기 만들기" };
 
   const css = document.createElement("style");
   css.textContent = `
@@ -131,7 +134,7 @@ html.voting { overflow: hidden; }
     sent = true;
     try { localStorage.setItem(KEY, "1"); } catch (e) {}
     if (test) return;
-    const body = new URLSearchParams(Q.map((x, q) => ["entry." + x.id, x.a[ans[q]]]));
+    const body = new URLSearchParams(Q.map((x, q) => ["entry." + x.id, SENT[x.a[ans[q]]] || x.a[ans[q]]]));
     if (opinion.trim()) body.set("entry." + OPINION, opinion.trim());
     if (no) body.set("entry." + PHOTO_NO, no);
     // 전송에 실패해도 달력은 열어 준다
